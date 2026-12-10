@@ -1,0 +1,23 @@
+# Raw / large external data (download from NCBI GEO)
+data/
+tmp/
+*.h5ad
+*.h5
+*.mtx
+*.mtx.gz
+*.tar
+*.tar.gz
+*.tgz
+*.pairs.gz
+*.bed.gz
+*.tsv.gz
+*.fastq.gz
+*.bam
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/

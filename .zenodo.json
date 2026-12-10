@@ -1,0 +1,63 @@
+{
+  "title": "Code and Source Data: Evolutionary Partitioning, Postnatal Rewiring, and 3D Epigenetic Silencing of Olfactory NPY-NPY1R Signaling Relative to Conserved Insulin-Receptor Sensing",
+  "upload_type": "software",
+  "description": "Analysis scripts, figure generation code, and summary source data tables for cross-species single-cell multi-omic integration of mouse MOE (GSE239876, GSE239969), adult mouse WOM (GSE151346), mouse VNO (GSE190330), and zebrafish olfactory scRNA-seq (GSE283486, GSE223922, GSE103692).",
+  "creators": [
+    {
+      "name": "Kaniganti, Tarun",
+      "affiliation": "Columbia University",
+      "orcid": "0009-0008-7617-1662"
+    }
+  ],
+  "keywords": [
+    "olfactory sensory neurons",
+    "neuropeptide Y",
+    "NPY1R",
+    "insulin receptor",
+    "single-cell RNA-seq",
+    "METATAC",
+    "LiMCA",
+    "3D genome",
+    "zebrafish",
+    "mouse"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE239876",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE239969",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151346",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190330",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE283486",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE223922",
+      "relation": "references",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103692",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ]
+}
