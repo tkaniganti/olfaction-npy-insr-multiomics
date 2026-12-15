@@ -156,7 +156,7 @@ def audit_limca():
     adata.var_names_make_unique()
     print(f"  Loaded LiMCA: {adata.n_obs} cells x {adata.n_vars} genes")
 
-    adata.obs["age"] = [str(c).split("-")[0].upper() for c in adata.obs_names]
+    adata.obs["age"] = [str(c).split(".")[0].split("-")[0].upper() for c in adata.obs_names]
     sc.pp.log1p(adata)
 
     score_cols = []

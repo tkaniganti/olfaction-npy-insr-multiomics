@@ -207,6 +207,7 @@ def main():
     try:
         download_all()
         validate_gse151346()
+        validate_gse190330()
         print("\nPhase 3A external validation complete. Results saved in:", OUT_DIR)
     finally:
         if caf is not None and caf.poll() is None:

@@ -18,7 +18,7 @@ All raw and processed input datasets are publicly available from NCBI GEO (no ra
 | `GSE239876` | Wu et al., 2024 (*Nat. Methods*) | Mouse postnatal MOE (P4-7, P14, P28) | 10x scRNA-seq + METATAC | 73,577 scRNA + 11,880 METATAC |
 | `GSE239969` | Wu et al., 2024 (*Nat. Methods*) | Mouse OSN lineage (Progenitor-1 to mOSN) | LiMCA single-cell 3D genome | 244.6M valid pairs |
 | `GSE151346` | Brann et al., 2020 (*Sci. Adv.*) | Adult mouse whole olfactory mucosa (WOM) | 10x scRNA-seq | 29,585 cells |
-| `GSE190330` | Lin et al., 2022 (*eLife*) | Mouse vomeronasal organ (VNO) | 10x scRNA-seq | 23,891 post-QC cells |
+| `GSE190330` | Katreddi et al., 2022 (*eLife*) | Mouse vomeronasal organ (VNO) | 10x scRNA-seq | 23,891 post-QC cells |
 | `GSE283486` | Chen et al., 2025 (*Water Biol. Secur.*) | Adult zebrafish OE (CTR + CAS) | 10x scRNA-seq | 10,592 post-QC cells |
 | `GSE223922` | Sur et al., 2023 (*Dev. Cell*, Daniocell) | Larval zebrafish (3-120 hpf) | Drop-seq | 489,686 total (4,131 olfactory/taste) |
 | `GSE103692` | Dang et al., 2018 (*PLoS Genet.*) | Larval zebrafish OMP+ OSNs | Fluidigm C1 scRNA-seq | 47 single cells + 3 bulk |

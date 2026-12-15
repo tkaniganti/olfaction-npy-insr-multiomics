@@ -166,15 +166,29 @@ def main():
 
         # Direct comparison inside trpc2b+ microvillous OSNs vs ompb+ ciliated OSNs
         print("\n=== 3. DIRECT COMPARISON: trpc2b+ vs ompb+ LARVAL ZEBRAFISH OSNs ===")
+        marker_rows = []
         for marker in ["trpc2b", "ompb"]:
             if marker not in df.columns:
                 continue
             sub = df[df[marker] > 0]
             print(f"\nInside {marker}+ cells (n = {len(sub):,}):")
             for g in show_genes:
+                k = int((sub[g] > 0).sum())
                 pct = 100.0 * (sub[g] > 0).mean()
+                mean_v = float(sub[g].mean())
+                marker_rows.append({
+                    "marker_subset": f"{marker}+",
+                    "n_cells": int(len(sub)),
+                    "gene": g,
+                    "n_expressing": k,
+                    "pct_expressing": round(pct, 2),
+                    "mean_log1p": round(mean_v, 4),
+                })
                 if pct >= 0.5 or g.lower().startswith(("npy", "trpc2", "plcb2", "insr")):
-                    print(f"  {g:<14}: {pct:5.2f}%  (mean log1p = {sub[g].mean():.4f})")
+                    print(f"  {g:<14}: {pct:5.2f}%  (mean log1p = {mean_v:.4f})")
+        pd.DataFrame(marker_rows).to_csv(
+            OUT_DIR / "zebrafish_daniocell_marker_positive_osns.csv", index=False
+        )
 
         print("\nPhase 3C Daniocell audit complete. Saved to:", OUT_DIR / "zebrafish_daniocell_oe_pct_expressing.csv")
     finally:

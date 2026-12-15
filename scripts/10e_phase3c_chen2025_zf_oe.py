@@ -137,7 +137,6 @@ def load_samples(all_files):
                 adatas.append(ad)
         return adatas
 
-    raise RuntimeError("No .h5 or matrix.mtx(.gz) files found inside GSE283486_RAW.tar. Paste the unpacked file list above so I can adapt the loader.")
 
 
 def main():
@@ -246,6 +245,7 @@ def main():
 
     # Direct comparison inside trpc2b+ microvillous vs ompb+ ciliated OSNs
     print("\n=== 4. DIRECT COMPARISON: trpc2b+ vs ompb+ ADULT ZEBRAFISH OSNs ===")
+    chen_marker_rows = []
     for subset_label, mask in [
         ("ALL (CTR+CAS)", np.ones(adata.n_obs, dtype=bool)),
         ("CTR ONLY", (adata.obs["condition"] == "CTR").values),
@@ -262,9 +262,35 @@ def main():
             sub = t_df.loc[mask & (v > 0), key_cols]
             print(f"Inside {g_real}+ cells (n = {len(sub):,}):")
             for g in key_cols:
+                k = int((sub[g] > 0).sum())
                 pct = 100.0 * (sub[g] > 0).mean()
+                mean_v = float(sub[g].mean())
+                chen_marker_rows.append({
+                    "condition_subset": subset_label,
+                    "marker_subset": f"{g_real}+",
+                    "n_cells": int(len(sub)),
+                    "gene": g,
+                    "n_expressing": k,
+                    "pct_expressing": round(pct, 2),
+                    "mean_log1p": round(mean_v, 4),
+                })
                 if pct >= 0.5 or g.lower().startswith(("npy", "trpc2", "plcb", "insr")):
-                    print(f"  {g:<10}: {pct:5.2f}%  (mean log1p = {sub[g].mean():.4f})")
+                    print(f"  {g:<10}: {pct:5.2f}%  (mean log1p = {mean_v:.4f})")
+    pd.DataFrame(chen_marker_rows).to_csv(
+        OUT_DIR / "zebrafish_chen2025_marker_positive_osns.csv", index=False
+    )
+    glob_rows = []
+    for g in key_cols:
+        k = int((t_df[g] > 0).sum())
+        glob_rows.append({
+            "gene": g,
+            "total_cells": int(len(t_df)),
+            "n_expressing": k,
+            "pct_expressing": round(100.0 * k / len(t_df), 4),
+        })
+    pd.DataFrame(glob_rows).to_csv(
+        OUT_DIR / "zebrafish_chen2025_global_detection.csv", index=False
+    )
 
     print("\nPhase 3C Chen et al. (2025) audit complete. Saved in:", OUT_DIR)
 

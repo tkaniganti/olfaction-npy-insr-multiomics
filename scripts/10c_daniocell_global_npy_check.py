@@ -58,8 +58,14 @@ glob = hit_df.groupby("gene").agg(
     max_umi=("umi", "max"),
     mean_umi_in_pos=("umi", "mean"),
 )
+glob["total_cells"] = len(cells)
 glob["pct_of_489k"] = (100.0 * glob["n_pos_cells"] / len(cells)).round(4)
-print(glob.sort_values("n_pos_cells", ascending=False).to_string())
+glob_sorted = glob.sort_values("n_pos_cells", ascending=False)
+out_glob = Path.home() / "olfaction_reanalysis" / "results" / "phase3_validation" / "zebrafish_daniocell_global_detection.csv"
+out_glob.parent.mkdir(parents=True, exist_ok=True)
+glob_sorted.to_csv(out_glob)
+print(glob_sorted.to_string())
+print(f"Saved global table to: {out_glob}")
 
 # Merge with metadata to see top tissues/clusters for npy1r, npy8ar, npy8br, npy
 meta = pd.read_csv(META_PATH, sep="\t", usecols=["cell", "tissue", "clust", "stage.group"], low_memory=False)

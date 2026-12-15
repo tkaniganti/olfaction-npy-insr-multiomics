@@ -1,0 +1,4 @@
+dataset_population,platform,gene,n_cells,n_expressing,pct_expressing,wilson_95_lo,wilson_95_hi,fisher_p_vs_zf_osn
+Zebrafish larval OMP+ OSN (GSE103692),Fluidigm C1,npy1r,47,3,6.38,2.19,17.16,
+Mouse mOSN (GSE239969 LiMCA RNA),Smart-seq2,Npy1r,140,5,3.57,1.53,8.09,0.4168
+Mouse INP (GSE239969 LiMCA RNA),Smart-seq2,Npy1r,25,2,8.0,2.22,24.97,
