@@ -1,0 +1,33 @@
+kind,item,status,detail
+reference,"Brann DH, Tsukahara T, Weinreb C, Lipovsek M, Van den Berge K, Gong B, [10.1126/sciadv.abc5801]",PASS,
+reference,"Chen W, Jiang H, Wang C, Ding Z, Yu D, Liu Y, He S, Yang L. 2025. Sing [10.1016/j.watbs.2024.100324]",PASS,
+reference,"Dang P, Fisher SA, Stefanik DJ, Kim J, Raper JA. 2018. Coordination of [10.1371/journal.pgen.1007164]",FAIL,"registry lists a notice, read it before citing: new_version (10.1371/journal.pgen.1007164)"
+reference,"Hansel DE, Eipper BA, Ronnett GV. 2001. Neuropeptide Y functions as a  [10.1038/35073601]",PASS,
+reference,"Jia C, Hegg CC. 2010. NPY mediates ATP-induced neuroproliferation in a [10.1016/j.nbd.2010.02.013]",PASS,
+reference,"Kaniganti T, Deogade A, Maduskar A, Mukherjee A, Guru A, Subhedar N, G [10.1111/jnc.15488]",PASS,
+reference,"Katreddi RR, Taroc EZM, Hicks SM, Lin JM, Liu S, Xiang M, Forni PE. 20 [10.1242/dev.200448]",PASS,
+reference,"Lacroix MC, Badonnel K, Meunier N, Tan F, Schlegel-Le Poupon C, Durieu [10.1111/j.1365-2826.2008.01777.x]",PASS,
+reference,"Montani G, Tonelli S, Elsaesser R, Paysan J, Tirindelli R. 2006. Neuro [10.1111/j.1460-9568.2006.04878.x]",PASS,
+reference,"Mousley A, Polese G, Marks NJ, Eisthen HL. 2006. Terminal nerve-derive [10.1523/JNEUROSCI.1977-06.2006]",PASS,
+reference,"Negroni J, Meunier N, Monnerie R, Salesse R, Baly C, Caillol M, Congar [10.1371/journal.pone.0045266]",PASS,
+reference,"Omura M, Mombaerts P. 2014. Trpc2-expressing sensory neurons in the ma [10.1016/j.celrep.2014.06.010]",PASS,
+reference,"Savigner A, Duchamp-Viret P, Grosmaitre X, Chaput M, Garcia S, Ma M, P [10.1152/jn.91169.2008]",PASS,
+reference,"Sur A, Wang Y, Capar P, Margolin G, Prochaska MK, Farrell JA. 2023. Si [10.1016/j.devcel.2023.11.001]",PASS,
+reference,"Ubink R, Halasz N, Zhang X, Dagerlind A, Hokfelt T. 1994. Neuropeptide [10.1016/0306-4522(94)90499-5]",PASS,
+reference,"Wu H, Zhang J, Jian F, Chen JP, Zheng Y, Tan L, et al. 2024. Simultane [10.1038/s41592-024-02239-0]",PASS,
+other DOI,10.5281/zenodo.25068726,PASS,"registered at datacite: Code and Source Data: Evolutionary Partitioning, Postnatal Rewiring, and 3D Epigenetic Sil"
+other DOI,10.5281/zenodo.25068727,PASS,"registered at datacite: Code and Source Data: Evolutionary Partitioning, Postnatal Rewiring, and 3D Epigenetic Sil"
+GEO,GSE103692,PASS,Fluidigm C1 named in GEO (overall_design: ...ssing olfactory sensory neurons was performed by capture on Fluidigm-C1 followed by sequencing on Illumina HiSeq2500...)
+GEO,GSE103692,PASS,GEO links PMID 29385124 with DOI 10.1371/journal.pgen.1007164
+GEO,GSE151346,PASS,Drop-seq named in GEO (overall_design: ...Eight 15 min Drop-seq runs from dissociated whole olfactory mucosa from five adul...)
+GEO,GSE151346,PASS,GEO links PMID 32937591 with DOI 10.1126/sciadv.abc5801
+GEO,GSE190330,PASS,10x named in GEO (overall_design: ...-throughput single-cell gene expression profiling using the 10x Genomics Chromium Platform....)
+GEO,GSE190330,PASS,GEO links PMID 35781337 with DOI 10.1242/dev.200448
+GEO,GSE223922,PASS,10x named in GEO (extract_protocol_ch1: ...Droplet emulsions of single cells were generated using the 10X Genomics Chromium controller with Single Cell 3’ v3.1 consu...)
+GEO,GSE223922,PASS,GEO links DOI 10.1101/2023.03.20.533545; declared 10.1016/j.devcel.2023.11.001 confirmed by hand: GEO links the bioRxiv preprint PMID 36993555; PubMed lists its published version as Dev Cell 10.1016/j.devcel.2023.11.001
+GEO,GSE239876,PASS,10x named in GEO (overall_design: ...10X Genomics scRNA-seq and METATAC scATAC-seq for mouse olfacto...)
+GEO,GSE239876,PASS,GEO links PMID 38622459 with DOI 10.1038/s41592-024-02239-0
+GEO,GSE239969,PASS,Smart-seq named in GEO (extract_protocol_ch1: ...Smart-seq2 for LiMCA RNA library; Dip-C protocol for LiMCA Hi-C librar...)
+GEO,GSE239969,PASS,"GEO links PMID 38622459, 41566400 with DOI 10.1038/s41592-024-02239-0"
+GEO,GSE283486,PASS,10x named in GEO (description: ...10x Genomics...)
+GEO,GSE283486,PASS,"citation confirmed by hand: Chen et al. 2025 Data availability (p. 7, doi:10.1016/j.watbs.2024.100324): raw data BioProject PRJNA1193812; processed scRNA-seq data GEO accession GSE283486"

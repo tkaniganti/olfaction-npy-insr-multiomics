@@ -1,0 +1,101 @@
+number,rule,context
+0009,orcid,spondence: tk3126@cumc.columbia.edu | ORCID: 0009-0008-7617-1662 Abstract Neuropeptide Y (NPY)
+0008,orcid,ence: tk3126@cumc.columbia.edu | ORCID: 0009-0008-7617-1662 Abstract Neuropeptide Y (NPY) and 
+7617,orcid, tk3126@cumc.columbia.edu | ORCID: 0009-0008-7617-1662 Abstract Neuropeptide Y (NPY) and insul
+1662,orcid,26@cumc.columbia.edu | ORCID: 0009-0008-7617-1662 Abstract Neuropeptide Y (NPY) and insulin bo
+0,"user: the >0 detection threshold, a definition", detection under a uniform count threshold (>0 counts or FPKM) across seven public olfactor
+0,"user: the >0 detection threshold, a definition",anels show that both values fall within the >0 technical background floor of full-length li
+2021,citation_year,"didate downstream pathway (Kaniganti et al., 2021). In amphibians, terminal-nerve-derived NPY "
+2006,citation_year,"esponses in hungry axolotls (Mousley et al., 2006). In rodents, NPY has been linked to both ba"
+2001,citation_year," Y1R after epithelial injury (Hansel et al., 2001; Jia and Hegg, 2010) and acute EOG enhanceme"
+2010,citation_year,"l injury (Hansel et al., 2001; Jia and Hegg, 2010) and acute EOG enhancement in fasted, but no"
+2012,citation_year,"tion of mucosal Y1R protein (Negroni et al., 2012). Earlier histological studies in rodents al"
+1994,citation_year,"o olfactory ensheathing cells (Ubink et al., 1994) and to a subset of postnatal microvillar ce"
+2006,citation_year,"postnatal microvillar cells (Montani et al., 2006). In parallel, insulin acts on rodent OSNs a"
+2008,citation_year,"ed responses during satiety (Lacroix et al., 2008; Savigner et al., 2009). Public single-cell "
+2009,citation_year,"iety (Lacroix et al., 2008; Savigner et al., 2009). Public single-cell RNA sequencing atlases "
+2018,citation_year," zebrafish olfactory epithelia (Dang et al., 2018; Brann et al., 2020; Katreddi et al., 2022; "
+2020,citation_year," epithelia (Dang et al., 2018; Brann et al., 2020; Katreddi et al., 2022; Sur et al., 2023; Wu"
+2022,citation_year,", 2018; Brann et al., 2020; Katreddi et al., 2022; Sur et al., 2023; Wu et al., 2024; Chen et "
+2023,citation_year,"l., 2020; Katreddi et al., 2022; Sur et al., 2023; Wu et al., 2024; Chen et al., 2025). Howeve"
+2024,citation_year,"i et al., 2022; Sur et al., 2023; Wu et al., 2024; Chen et al., 2025). However, these atlases "
+2025,citation_year," et al., 2023; Wu et al., 2024; Chen et al., 2025). However, these atlases were generated on f"
+0,"user: the >0 detection threshold, a definition","e applied one uniform detection definition (>0 UMIs, counts, or FPKM) to every dataset, rep"
+95,user: confidence level of the intervals,"t, reported raw cell counts alongside Wilson 95% confidence intervals where sample sizes are"
+1,user: Results subsection numbers,latform sensitivity in both species. Results 1. Cell-type detection across three droplet-ba
+0,"user: the >0 detection threshold, a definition"," We first quantified detection proportions (>0 counts) across 127,053 cells from three inde"
+1,figure_table_ref,roplet-based mouse olfactory atlases (Figure 1): postnatal MOE profiled by 10x Chromium (Wu
+2024,citation_year,"tal MOE profiled by 10x Chromium (Wu et al., 2024; GSE239876, n = 73,577 post-QC cells), adult"
+2020,citation_year,"sa (WOM) profiled by Drop-seq (Brann et al., 2020; GSE151346, n = 29,585 cells with author ann"
+2022,citation_year,"O profiled by 10x Chromium (Katreddi et al., 2022; GSE190330, n = 23,891 post-QC cells). In th"
+2024,citation_year,"n = 23,891 post-QC cells). In the Wu et al. (2024) 10x MOE atlas (Figure 1A), Npy was detected"
+95,user: confidence level of the intervals," olfactory ensheathing cells (OECs; 372/985, 95% CI 34.79-40.84%), compared with 0.28% of ma"
+95,user: confidence level of the intervals,"lls and pericytes (VSMC_Pericyte; 455/1,135, 95% CI 37.28-42.97%) and 10.16% of fibroblasts "
+95,user: confidence level of the intervals,"383), but in only 0.11% of mOSNs (28/26,009, 95% CI 0.07-0.16%), 0.51% of iOSNs, and 0.16% o"
+2,user: Results subsection numbers,", while OECs (n = 586) detected Npy at 1.7%. 2. Single-library age structure and stromal re"
+7,age_label,"ary: Fibroblast counts fell from 2,197 at P4-7 to 172 at P14 and 14 at P28; Endothelial cel"
+7,age_label,"ibraries, OEC Npy detection was 42.18% at P4-7, 32.47% at P14, and 11.36% at P28, while VSM"
+7,age_label,", while VSMC_Pericyte Npy1r was 23.53% at P4-7, 53.85% at P14, and 69.57% at P28. However, "
+7,age_label,"mained stable across libraries (23.39% at P4-7, 24.80% at P14, and 24.90% at P28), and mOSN"
+3,user: Results subsection numbers, heterogeneity of the dissociated libraries. 3. Symmetric cross-platform comparison in mous
+0,"user: the >0 detection threshold, a definition","ell profiles in both species under the same >0 detection criterion (Figure 2, Table 1). In "
+2,figure_table_ref,"nder the same >0 detection criterion (Figure 2, Table 1). In zebrafish, we audited three pu"
+1,figure_table_ref,"same >0 detection criterion (Figure 2, Table 1). In zebrafish, we audited three public data"
+2023,citation_year,"0x Chromium data from Daniocell (Sur et al., 2023; GSE223922, n = 4,131 olfactory/taste cells "
+2025,citation_year,"dult zebrafish OE 10x Chromium (Chen et al., 2025; GSE283486, n = 10,592 post-QC cells across "
+2018,citation_year,"+ OSNs profiled by Fluidigm C1 (Dang et al., 2018; GSE103692, n = 47 single cells and 3 bulk s"
+2024,citation_year,"ngth Smart-seq2 RNA profiles from Wu et al. (2024) (GSE239969 LiMCA RNA, n = 411 cells across "
+2025,citation_year," and 44.4% of tast.20 cells. In Chen et al. (2025) adult zebrafish OE, npy was detected in 6 o"
+0,"user: the >0 detection threshold, a definition",nnot be separated from technical noise at a >0 threshold. In zebrafish Fluidigm C1 larval O
+95,user: confidence level of the intervals,"1r was detected in 3/47 single cells (6.38%, 95% CI 2.19-17.16%, maximum 11 reads, mean 5.67"
+0,"user: the >0 detection threshold, a definition", other non-OSN transcripts were detected at >0 reads across 2.13% to 17.02% of cells (myod1
+0,"user: the >0 detection threshold, a definition","a1a 31.91%, krt4 42.55%). Applying the same >0 criterion to mouse Smart-seq2 RNA profiles ("
+95,user: confidence level of the intervals,"239969) yielded Npy1r in 5/140 mOSNs (3.57%, 95% CI 1.53-8.09%, maximum 11.11 FPKM; 4/140 at"
+95,user: confidence level of the intervals,"and 2/140 at >=5 FPKM) and 2/25 INPs (8.00%, 95% CI 2.22-24.97%), as well as 9.23% of Bowman"
+0,"user: the >0 detection threshold, a definition","y detection (37.77%). Second, when the same >0 detection criterion is applied to full-lengt"
+2012,citation_year,"t physiology. In adult rats, Negroni et al. (2012) demonstrated that exogenous NPY acutely inc"
+1994,citation_year,"ic rat and mouse localization (Ubink et al., 1994), while the low Npy detection in mouse micro"
+2025,citation_year,"zebrafish OE (0.06% globally in Chen et al., 2025) contrasts with histological reports of NPY "
+2006,citation_year,"tal mouse microvillar cells (Montani et al., 2006) and in a subset of zebrafish OSNs (Kanigant"
+2021,citation_year," subset of zebrafish OSNs (Kaniganti et al., 2021), pointing to either developmental/state dif"
+7,age_label,"or OEC Npy and VSMC/pericyte Npy1r across P4-7, P14, and P28, each age is represented by a "
+2014,citation_year," mOSNs (consistent with Omura and Mombaerts, 2014), but was absent from the 10x feature lists "
+0,"user: the >0 detection threshold, a definition","alyzed under a uniform detection criterion (>0 UMIs, raw counts, or FPKM). For mouse: (1) G"
+1,user: enumeration of the seven datasets in Methods," (>0 UMIs, raw counts, or FPKM). For mouse: (1) GSE239876 (Wu et al., 2024; 10x Chromium, t"
+2024,citation_year," FPKM). For mouse: (1) GSE239876 (Wu et al., 2024; 10x Chromium, three libraries: MOE_10X_P4-P"
+2,user: enumeration of the seven datasets in Methods,"neuronal lineages via marker-gene scoring); (2) GSE239969 (Wu et al., 2024; LiMCA companion"
+2024,citation_year,"ker-gene scoring); (2) GSE239969 (Wu et al., 2024; LiMCA companion Smart-seq2 FPKM matrix; 411"
+3,user: enumeration of the seven datasets in Methods,"igned to rough lineages by marker scoring); (3) GSE151346 (Brann et al., 2020; Drop-seq acr"
+2020,citation_year,"arker scoring); (3) GSE151346 (Brann et al., 2020; Drop-seq across eight runs; 29,585 adult mo"
+4,user: enumeration of the seven datasets in Methods,"uthor cell-type labels in leiden_name); and (4) GSE190330 (Katreddi et al., 2022; 10x Chrom"
+2022,citation_year,"n_name); and (4) GSE190330 (Katreddi et al., 2022; 10x Chromium; 24,084 raw P60 mouse VNO cell"
+5,user: enumeration of the seven datasets in Methods,"s by z-scored marker means). For zebrafish: (5) GSE223922 (Sur et al., 2023; Daniocell; 489"
+2023,citation_year,"). For zebrafish: (5) GSE223922 (Sur et al., 2023; Daniocell; 489,686 whole-larva cells audite"
+3,user: 10x Chromium 3' v3.1 chemistry name," tissue 'tast', all profiled by 10x Chromium 3' v3.1 across 14 to 120 hpf, subsetted for cl"
+6,user: enumeration of the seven datasets in Methods," for cluster and marker-positive analysis); (6) GSE283486 (Chen et al., 2025; adult zebrafi"
+2025,citation_year,"itive analysis); (6) GSE283486 (Chen et al., 2025; adult zebrafish OE 10x Chromium; 13,970 raw"
+7,user: enumeration of the seven datasets in Methods,"CTR and alarm-substance CAS libraries); and (7) GSE103692 (Dang et al., 2018; Fluidigm C1; "
+2018,citation_year," libraries); and (7) GSE103692 (Dang et al., 2018; Fluidigm C1; 47 single-cell larval OMP+ OSN"
+0,"user: the >0 detection threshold, a definition",luding known-zero controls) were audited at >0 and higher read/FPKM thresholds in GSE103692
+0,"user: the >0 detection threshold, a definition", (n_expressing / n_cells) using the uniform >0 expression threshold. Binomial 95% confidenc
+95,user: confidence level of the intervals,he uniform >0 expression threshold. Binomial 95% confidence intervals were computed using th
+10.5281,doi,anently archived at Zenodo under concept DOI 10.5281/zenodo.25068726 (which resolves to the lates
+10.5281,doi,he latest release; v1.0.0 is archived at DOI 10.5281/zenodo.25068727). Funding and Competing Inte
+1,figure_table_ref,"ty for the content of the publication. Table 1 Cross-platform summary of Npy/npy, Npy1r/npy"
+0,"user: the >0 detection threshold, a definition"," Gnaq/gnaq, and Insr/insra/insrb detection (>0 counts or FPKM) across mouse and zebrafish o"
+2024,citation_year,"b3 Gnaq / gnaq Insr / insra, insrb Wu et al. 2024 (GSE239876) Mouse MOE, 10x mOSN (26,009) 0.2"
+2024,citation_year,"9) 0.28% 0.11% 0.07% 11.55% 25.70% Wu et al. 2024 (GSE239876) Mouse MOE, 10x VSMC_Pericyte (1,"
+2024,citation_year,") 2.56% 40.09% 0.88% 21.32% 19.74% Wu et al. 2024 (GSE239969) Mouse MOE, Smart-seq2 mOSN (140)"
+2020,citation_year,"5.00% 3.57% 4.29% 24.29% 30.00% Brann et al. 2020 (GSE151346) Mouse WOM, Drop-seq mOSN (17,666"
+2022,citation_year,"66) 0.0% 0.0% 0.0% 5.2% 2.7% Katreddi et al. 2022 (GSE190330) Mouse VNO, 10x mVSN_apical (2,36"
+2023,citation_year,",364) 0.2% 0.3% 22.3% 26.6% 33.9% Sur et al. 2023 (GSE223922) ZF larval, 10x ompb+ (1,000) 0.2"
+2025,citation_year,".00% 17.90% 3.80% 11.70% / 3.30% Chen et al. 2025 (GSE283486) ZF adult OE, 10x ompb+ (3,836) 0"
+2018,citation_year," 0.00% 2.45% 0.16% 4.93% / 7.56% Dang et al. 2018 (GSE103692) ZF larval, Fluidigm C1 OMP+ OSN "
+1,figure_table_ref,"17.02% 42.55% / 85.11% Figure Legends Figure 1. Detection of Npy, Npy1r, Plcb2, Gnaq, and I"
+0,"user: the >0 detection threshold, a definition", Heatmaps show the percentage of cells with >0 counts across (A) postnatal mouse MOE profil
+2024,citation_year,"use MOE profiled by 10x Chromium (Wu et al., 2024; GSE239876, n = 73,577), (B) adult mouse who"
+2020,citation_year,"y mucosa profiled by Drop-seq (Brann et al., 2020; GSE151346, n = 29,585), and (C) P60 mouse V"
+2022,citation_year,"O profiled by 10x Chromium (Katreddi et al., 2022; GSE190330, n = 23,891). Figure 2. Cross-pla"
+2,figure_table_ref,"et al., 2022; GSE190330, n = 23,891). Figure 2. Cross-platform sensitivity and symmetric Np"
+0,"user: the >0 detection threshold, a definition",rcentage of cells detecting Npy1r or npy1r (>0 counts or FPKM) with Wilson 95% confidence i
+95,user: confidence level of the intervals,y1r or npy1r (>0 counts or FPKM) with Wilson 95% confidence intervals and raw positive/total

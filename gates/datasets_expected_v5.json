@@ -1,0 +1,63 @@
+{
+ "_comment": "Gate 2 expected platforms and citations for manuscript v5 (all 7 GEO accessions verified).",
+ "mailto": "tk3126@cumc.columbia.edu",
+ "datasets": {
+  "GSE239876": {
+   "capture": [
+    "10x"
+   ],
+   "organism": "Mus musculus",
+   "citation_doi": "10.1038/s41592-024-02239-0"
+  },
+  "GSE239969": {
+   "capture": [
+    "Smart-seq"
+   ],
+   "organism": "Mus musculus",
+   "citation_doi": "10.1038/s41592-024-02239-0",
+   "capture_checked_by_hand": "Wu et al. 2024 Methods: cytoplasmic RNA amplified by Smart-seq2 (PMC11166570)"
+  },
+  "GSE151346": {
+   "capture": [
+    "Drop-seq"
+   ],
+   "organism": "Mus musculus",
+   "citation_doi": "10.1126/sciadv.abc5801"
+  },
+  "GSE190330": {
+   "capture": [
+    "10x"
+   ],
+   "organism": "Mus musculus",
+   "citation_doi": "10.1242/dev.200448"
+  },
+  "GSE223922": {
+   "capture": [
+    "10x"
+   ],
+   "organism": "Danio rerio",
+   "citation_doi": "10.1016/j.devcel.2023.11.001",
+   "capture_checked_by_hand": "Sur et al. 2023 Methods: 10X Chromium Single Cell 3' v3.1 for 14-120 hpf; Drop-seq only for the 3.3-12 hpf data of Farrell 2018 (PMC10055256)",
+   "citation_checked_by_hand": "GEO links the bioRxiv preprint PMID 36993555; PubMed lists its published version as Dev Cell 10.1016/j.devcel.2023.11.001",
+   "also_present_ok": {
+    "Drop-seq": "Farrell 2018 3.3-12 hpf cells in Daniocell used Drop-seq (GEO data_processing cites Drop-seq Tools v1.12); all 4,131 tast cells analyzed here are 14-120 hpf 10x Chromium 3 prime v3.1 (zebrafish_daniocell_tast_method_stage.csv)."
+   }
+  },
+  "GSE283486": {
+   "capture": [
+    "10x"
+   ],
+   "organism": "Danio rerio",
+   "citation_doi": "10.1016/j.watbs.2024.100324",
+   "capture_checked_by_hand": "Chen et al. 2025 (Water Biol. Secur. 4:100324, doi:10.1016/j.watbs.2024.100324) Methods 2.4-2.5 & Results 3.1: gel beads in emulsion (10X single-cell gene expression) processed with 10X Cell Ranger v3.1.0",
+   "citation_checked_by_hand": "Chen et al. 2025 Data availability (p. 7, doi:10.1016/j.watbs.2024.100324): raw data BioProject PRJNA1193812; processed scRNA-seq data GEO accession GSE283486"
+  },
+  "GSE103692": {
+   "capture": [
+    "Fluidigm C1"
+   ],
+   "organism": "Danio rerio",
+   "citation_doi": "10.1371/journal.pgen.1007164"
+  }
+ }
+}

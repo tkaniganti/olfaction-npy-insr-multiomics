@@ -8,7 +8,7 @@ authors:
     affiliation: "Columbia University Irving Medical Center"
     orcid: "https://orcid.org/0009-0008-7617-1662"
 version: "2.0.0"
-date-released: "2026-12-10"
+date-released: "2026-12-15"
 license: MIT
 repository-code: "https://github.com/tkaniganti/olfaction-npy-insr-multiomics"
 keywords:
@@ -18,7 +18,5 @@ keywords:
   - NPY1R
   - insulin receptor
   - single-cell multi-omics
-  - METATAC
-  - 3D genome architecture
   - zebrafish
   - mouse

@@ -1,0 +1,4867 @@
+{
+ "_comment": "Complete Gate 1 claims file for manuscript v5 against 33-CSV workbook v2.0.0.",
+ "scope": {
+  "stop_at": "\\bReferences (?=[A-Z][A-Za-z]+ [A-Z]{1,3},)"
+ },
+ "ignore": [
+  {
+   "pattern": "(?<=>)0(?= (?:counts|UMIs|detection|expression|technical|threshold|reads|criterion|and higher))",
+   "reason": "the >0 detection threshold, a definition"
+  },
+  {
+   "pattern": "95(?=% (?:CI|confidence))",
+   "reason": "confidence level of the intervals"
+  },
+  {
+   "pattern": "\\b[123]\\. (?=Cell-type detection|Single-library age|Symmetric cross-platform)",
+   "reason": "Results subsection numbers"
+  },
+  {
+   "pattern": "\\((?P<num>[1-7])\\) GSE\\d+",
+   "reason": "enumeration of the seven datasets in Methods"
+  },
+  {
+   "pattern": "Chromium (?P<num>3)' v3\\.1",
+   "reason": "10x Chromium 3' v3.1 chemistry name"
+  }
+ ],
+ "claims": [
+  {
+   "id": "n_all",
+   "text": "142,234",
+   "anchors": [
+    "spanning 142,234 cells"
+   ],
+   "value": {
+    "add": [
+     {
+      "sum": {
+       "column": [
+        "clean_celltype_counts_by_age",
+        {},
+        "Total"
+       ]
+      }
+     },
+     {
+      "sum": {
+       "column": [
+        "GSE151346_adult_WOM_pct_expressing",
+        {},
+        "n_cells"
+       ]
+      }
+     },
+     {
+      "sum": {
+       "column": [
+        "GSE190330_VNO_pct_expressing",
+        {},
+        "n_cells"
+       ]
+      }
+     },
+     {
+      "sum": {
+       "column": [
+        "zebrafish_daniocell_oe_pct_expressing",
+        {},
+        "n_cells"
+       ]
+      }
+     },
+     {
+      "cell": [
+       "zebrafish_chen2025_global_detection",
+       {
+        "gene": "npy"
+       },
+       "total_cells"
+      ]
+     },
+     {
+      "cell": [
+       "zebrafish_gse103692_fluidigm_sc",
+       {
+        "gene": "npy1r"
+       },
+       "n_samples"
+      ]
+     },
+     {
+      "sum": {
+       "column": [
+        "phase1_limca_lineage_summary",
+        {
+         "gene": "Npy"
+        },
+        "n_cells"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "n_mouse_droplet",
+   "text": "127,053",
+   "anchors": [
+    "across 127,053 cells"
+   ],
+   "value": {
+    "add": [
+     {
+      "sum": {
+       "column": [
+        "clean_celltype_counts_by_age",
+        {},
+        "Total"
+       ]
+      }
+     },
+     {
+      "sum": {
+       "column": [
+        "GSE151346_adult_WOM_pct_expressing",
+        {},
+        "n_cells"
+       ]
+      }
+     },
+     {
+      "sum": {
+       "column": [
+        "GSE190330_VNO_pct_expressing",
+        {},
+        "n_cells"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "n_zf",
+   "text": "14,770",
+   "anchors": [
+    "totaling 14,770 olfactory"
+   ],
+   "value": {
+    "add": [
+     {
+      "sum": {
+       "column": [
+        "zebrafish_daniocell_oe_pct_expressing",
+        {},
+        "n_cells"
+       ]
+      }
+     },
+     {
+      "cell": [
+       "zebrafish_chen2025_global_detection",
+       {
+        "gene": "npy"
+       },
+       "total_cells"
+      ]
+     },
+     {
+      "cell": [
+       "zebrafish_gse103692_fluidigm_sc",
+       {
+        "gene": "npy1r"
+       },
+       "n_samples"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "n_moe",
+   "text": "73,577",
+   "anchors": [
+    "GSE239876, n = 73,577",
+    "17,869/73,577",
+    "13,183 of 73,577 cells",
+    "MOE_10X_P28; 73,577 post-QC"
+   ],
+   "value": {
+    "sum": {
+     "column": [
+      "clean_celltype_counts_by_age",
+      {},
+      "Total"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_wom",
+   "text": "29,585",
+   "anchors": [
+    "GSE151346, n = 29,585",
+    "eight runs; 29,585 adult"
+   ],
+   "value": {
+    "sum": {
+     "column": [
+      "GSE151346_adult_WOM_pct_expressing",
+      {},
+      "n_cells"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_vno",
+   "text": "23,891",
+   "anchors": [
+    "GSE190330, n = 23,891",
+    "filtered to 23,891 post-QC"
+   ],
+   "value": {
+    "sum": {
+     "column": [
+      "GSE190330_VNO_pct_expressing",
+      {},
+      "n_cells"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_dan_oe",
+   "text": "4,131",
+   "anchors": [
+    "n = 4,131 olfactory/taste",
+    "and 4,131 author-annotated",
+    "all 4,131 profiled by 10x"
+   ],
+   "value": {
+    "sum": {
+     "column": [
+      "zebrafish_daniocell_oe_pct_expressing",
+      {},
+      "n_cells"
+     ]
+    }
+   }
+  },
+  {
+   "id": "n_dan_all",
+   "text": "489,686",
+   "anchors": [
+    "within the 489,686-cell whole-larva",
+    "all 489,686 Daniocell",
+    "Daniocell; 489,686 whole-larva"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_global_detection",
+     {
+      "gene": "npy1r"
+     },
+     "total_cells"
+    ]
+   }
+  },
+  {
+   "id": "n_chen",
+   "text": "10,592",
+   "anchors": [
+    "n = 10,592 post-QC",
+    "6 of 10,592 cells",
+    "filtered to 10,592 post-QC"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_global_detection",
+     {
+      "gene": "npy"
+     },
+     "total_cells"
+    ]
+   }
+  },
+  {
+   "id": "n_c1",
+   "text": "47",
+   "anchors": [
+    "n = 47 single cells",
+    "C1; 47 single-cell larval",
+    "OMP+ OSN (47)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy1r"
+     },
+     "n_samples"
+    ]
+   }
+  },
+  {
+   "id": "n_c1_bulk",
+   "text": "3",
+   "anchors": [
+    "and 3 bulk count profiles",
+    "and 3 bulk samples"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_bulk",
+     {
+      "gene": "npy1r"
+     },
+     "n_samples"
+    ]
+   }
+  },
+  {
+   "id": "n_ss2",
+   "text": "411",
+   "anchors": [
+    "n = 411 cells",
+    "FPKM matrix; 411 cells"
+   ],
+   "value": {
+    "sum": {
+     "column": [
+      "phase1_limca_lineage_summary",
+      {
+       "gene": "Npy"
+      },
+      "n_cells"
+     ]
+    }
+   }
+  },
+  {
+   "id": "abs_moe_mosn_npy1r",
+   "text": "0.11",
+   "anchors": [
+    "0.11% in main olfactory",
+    "only 0.11% of mOSNs"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "abs_wom_mosn_npy1r",
+   "text": "0.0",
+   "anchors": [
+    "0.0% in adult whole olfactory mucosa"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "abs_vno_ap_npy1r",
+   "text": "0.3",
+   "anchors": [
+    "0.3% to 0.2% in vomeronasal",
+    "0.3% of apical mVSNs"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "abs_vno_ba_npy1r",
+   "text": "0.2",
+   "anchors": [
+    "0.3% to 0.2% in vomeronasal",
+    "0.2% of basal mVSNs"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_basal"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_npy1r",
+   "text": "40.09",
+   "anchors": [
+    "reach 40.09%",
+    "detected in 40.09% of vascular",
+    "detection (40.09%)"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "vno_vsmc_npy1r",
+   "text": "2.9",
+   "anchors": [
+    "only 2.9% in adult vomeronasal",
+    "only 2.9% of VSMC_Pericytes",
+    "2.9% in GSE190330"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "VSMC_Pericyte"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "wom_sm_npy1r",
+   "text": "2.3",
+   "anchors": [
+    "2.3% in adult Drop-seq",
+    "Npy1r in 2.3% of smooth muscle",
+    "2.3% in GSE151346"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "Smooth muscle"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_npy1r",
+   "text": "3.57",
+   "anchors": [
+    "detected at 3.57% (5/140)",
+    "mOSNs (3.57%, 95% CI",
+    "mOSNs (3.57%, 5/140"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "mOSN"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy1r",
+   "text": "6.38",
+   "anchors": [
+    "and 6.38% (3/47)",
+    "single cells (6.38%, 95% CI",
+    "OSNs (6.38%, 3/47"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "fisher_p",
+   "text": "0.42",
+   "anchors": [
+    "exact p = 0.42",
+    "significantly (p = 0.42)"
+   ],
+   "value": {
+    "cell": [
+     "cross_species_high_depth_npy1r_comparison",
+     {
+      "dataset_population": "Mouse mOSN (GSE239969 LiMCA RNA)"
+     },
+     "fisher_p_vs_zf_osn"
+    ]
+   }
+  },
+  {
+   "id": "oec_npy",
+   "text": "37.77",
+   "anchors": [
+    "detected in 37.77% of olfactory",
+    "detection (37.77%)"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "OEC",
+      "gene": "Npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "oec_npy_k",
+   "text": "372",
+   "anchors": [
+    "OECs; 372/985"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "OEC",
+      "gene": "Npy"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "oec_n",
+   "text": "985",
+   "anchors": [
+    "OECs; 372/985"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "OEC",
+      "gene": "Npy"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "oec_npy_lo",
+   "text": "34.79",
+   "anchors": [
+    "CI 34.79-40.84%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "OEC",
+      "gene": "Npy"
+     },
+     "wilson_95_lo"
+    ]
+   }
+  },
+  {
+   "id": "oec_npy_hi",
+   "text": "40.84",
+   "anchors": [
+    "CI 34.79-40.84%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "OEC",
+      "gene": "Npy"
+     },
+     "wilson_95_hi"
+    ]
+   }
+  },
+  {
+   "id": "mosn_npy",
+   "text": "0.28",
+   "anchors": [
+    "with 0.28% of mature OSNs"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "mosn_npy_k",
+   "text": "74",
+   "anchors": [
+    "mOSNs; 74/26,009"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "mosn_n",
+   "text": "26,009",
+   "anchors": [
+    "mOSNs; 74/26,009",
+    "mOSNs (28/26,009",
+    "10x mOSN (26,009)"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "iosn_npy",
+   "text": "0.89",
+   "anchors": [
+    "0.89% of immature OSNs"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "iOSN",
+      "gene": "Npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "inp_npy",
+   "text": "0.81",
+   "anchors": [
+    "0.81% of immediate neuronal"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "INP",
+      "gene": "Npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_npy1r_k",
+   "text": "455",
+   "anchors": [
+    "VSMC_Pericyte; 455/1,135"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_n",
+   "text": "1,135",
+   "anchors": [
+    "VSMC_Pericyte; 455/1,135",
+    "VSMC_Pericyte (1,135)"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_npy1r_lo",
+   "text": "37.28",
+   "anchors": [
+    "CI 37.28-42.97%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "wilson_95_lo"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_npy1r_hi",
+   "text": "42.97",
+   "anchors": [
+    "CI 37.28-42.97%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "wilson_95_hi"
+    ]
+   }
+  },
+  {
+   "id": "fib_npy1r",
+   "text": "10.16",
+   "anchors": [
+    "10.16% of fibroblasts"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "Fibroblast",
+      "gene": "Npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "fib_npy1r_k",
+   "text": "242",
+   "anchors": [
+    "fibroblasts (242/2,383)"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "Fibroblast",
+      "gene": "Npy1r"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "fib_n",
+   "text": "2,383",
+   "anchors": [
+    "fibroblasts (242/2,383)"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "Fibroblast",
+      "gene": "Npy1r"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "mosn_npy1r_k",
+   "text": "28",
+   "anchors": [
+    "mOSNs (28/26,009"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy1r"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "mosn_npy1r_lo",
+   "text": "0.07",
+   "anchors": [
+    "CI 0.07-0.16%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy1r"
+     },
+     "wilson_95_lo"
+    ]
+   }
+  },
+  {
+   "id": "mosn_npy1r_hi",
+   "text": "0.16",
+   "anchors": [
+    "CI 0.07-0.16%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy1r"
+     },
+     "wilson_95_hi"
+    ]
+   }
+  },
+  {
+   "id": "iosn_npy1r",
+   "text": "0.51",
+   "anchors": [
+    "0.51% of iOSNs"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "iOSN",
+      "gene": "Npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "inp_npy1r",
+   "text": "0.16",
+   "anchors": [
+    "0.16% of INPs"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "INP",
+      "gene": "Npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "brush_plcb2",
+   "text": "51.32",
+   "anchors": [
+    "MV_Brush; 51.32%, 234/456"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "MV_Brush",
+      "gene": "Plcb2"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "brush_plcb2_k",
+   "text": "234",
+   "anchors": [
+    "MV_Brush; 51.32%, 234/456"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "MV_Brush",
+      "gene": "Plcb2"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "brush_n",
+   "text": "456",
+   "anchors": [
+    "MV_Brush; 51.32%, 234/456"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "MV_Brush",
+      "gene": "Plcb2"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "mosn_plcb2",
+   "text": "0.07",
+   "anchors": [
+    "in mOSNs (0.07%)"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Plcb2"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_plcb2",
+   "text": "0.88",
+   "anchors": [
+    "VSMC_Pericytes (0.88%)"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Plcb2"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_all_pct",
+   "text": "24.29",
+   "anchors": [
+    "across 24.29% of all cells",
+    "(24.29% of all cells"
+   ],
+   "value": {
+    "mul": [
+     {
+      "div": [
+       {
+        "sum": {
+         "column": [
+          "wu2024_10x_moe_by_lineage_stats",
+          {
+           "gene": "Insr"
+          },
+          "n_expressing"
+         ]
+        }
+       },
+       {
+        "sum": {
+         "column": [
+          "wu2024_10x_moe_by_lineage_stats",
+          {
+           "gene": "Insr"
+          },
+          "n_cells"
+         ]
+        }
+       }
+      ]
+     },
+     100
+    ]
+   }
+  },
+  {
+   "id": "insr_all_k",
+   "text": "17,869",
+   "anchors": [
+    "17,869/73,577"
+   ],
+   "value": {
+    "sum": {
+     "column": [
+      "wu2024_10x_moe_by_lineage_stats",
+      {
+       "gene": "Insr"
+      },
+      "n_expressing"
+     ]
+    }
+   }
+  },
+  {
+   "id": "insr_INP",
+   "text": "30.37",
+   "anchors": [
+    "INP 30.37%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "INP",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_iOSN",
+   "text": "29.60",
+   "anchors": [
+    "iOSN 29.60%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "iOSN",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_mOSN",
+   "text": "25.70",
+   "anchors": [
+    "mOSN 25.70%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_SUS",
+   "text": "40.46",
+   "anchors": [
+    "SUS 40.46%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "SUS",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_MV_Ionocyte",
+   "text": "31.18",
+   "anchors": [
+    "MV_Ionocyte 31.18%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "MV_Ionocyte",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_Fibroblast",
+   "text": "20.14",
+   "anchors": [
+    "Fibroblast 20.14%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "Fibroblast",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_VSMC_Pericyte",
+   "text": "19.74",
+   "anchors": [
+    "VSMC_Pericyte 19.74%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "wom_mosn_npy",
+   "text": "0.0",
+   "anchors": [
+    "1B), Npy (0.0%)"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Npy"
+    ]
+   }
+  },
+  {
+   "id": "wom_mosn_npy1r",
+   "text": "0.0",
+   "anchors": [
+    "Npy1r (0.0%), and Plcb2"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "wom_mosn_plcb2",
+   "text": "0.0",
+   "anchors": [
+    "Plcb2 (0.0%) were not"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Plcb2"
+    ]
+   }
+  },
+  {
+   "id": "wom_mosn_n",
+   "text": "17,666",
+   "anchors": [
+    "(n = 17,666)",
+    "mOSN (17,666)"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "wom_brush_plcb2",
+   "text": "17.4",
+   "anchors": [
+    "17.4% of MV Brush-like"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "MV Brush-like"
+     },
+     "Plcb2"
+    ]
+   }
+  },
+  {
+   "id": "wom_brush_n",
+   "text": "132",
+   "anchors": [
+    "(n = 132)"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "MV Brush-like"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "wom_sm_npy",
+   "text": "6.8",
+   "anchors": [
+    "Npy in 6.8%"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "Smooth muscle"
+     },
+     "Npy"
+    ]
+   }
+  },
+  {
+   "id": "wom_sm_n",
+   "text": "44",
+   "anchors": [
+    "smooth muscle cells (n = 44)"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "Smooth muscle"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "wom_atyp_npy1r",
+   "text": "3.3",
+   "anchors": [
+    "3.3% of Atypical OSNs"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "Atypical OSN"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "wom_atyp_n",
+   "text": "90",
+   "anchors": [
+    "(n = 90)"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "Atypical OSN"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "wom_insr_mOSN",
+   "text": "2.7",
+   "anchors": [
+    "2.7% of mOSNs"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "wom_insr_iOSN",
+   "text": "6.9",
+   "anchors": [
+    "6.9% of iOSNs"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "iOSN"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "wom_insr_INP",
+   "text": "8.2",
+   "anchors": [
+    "8.2% of INPs"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "INP"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "wom_insr_SUS Ventral",
+   "text": "10.4",
+   "anchors": [
+    "10.4% of ventral"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "SUS Ventral"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "wom_insr_Bowman's gland",
+   "text": "19.6",
+   "anchors": [
+    "19.6% of Bowman's gland"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "Bowman's gland"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "vno_ap_n",
+   "text": "2,364",
+   "anchors": [
+    "(n = 2,364)",
+    "mVSN_apical (2,364)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "vno_ba_n",
+   "text": "1,361",
+   "anchors": [
+    "(n = 1,361)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_basal"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "vno_ap_plcb2",
+   "text": "22.3",
+   "anchors": [
+    "Plcb2 (22.3% and 13.8%)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Plcb2"
+    ]
+   }
+  },
+  {
+   "id": "vno_ba_plcb2",
+   "text": "13.8",
+   "anchors": [
+    "Plcb2 (22.3% and 13.8%)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_basal"
+     },
+     "Plcb2"
+    ]
+   }
+  },
+  {
+   "id": "vno_ap_gnaq",
+   "text": "26.6",
+   "anchors": [
+    "Gnaq (26.6% and 22.6%)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Gnaq"
+    ]
+   }
+  },
+  {
+   "id": "vno_ba_gnaq",
+   "text": "22.6",
+   "anchors": [
+    "Gnaq (26.6% and 22.6%)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_basal"
+     },
+     "Gnaq"
+    ]
+   }
+  },
+  {
+   "id": "vno_ap_insr",
+   "text": "33.9",
+   "anchors": [
+    "33.9% apical"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "vno_ba_insr",
+   "text": "26.8",
+   "anchors": [
+    "26.8% basal"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_basal"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "vno_sus_insr",
+   "text": "25.1",
+   "anchors": [
+    "25.1% SUS"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "SUS"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "vno_endo_insr",
+   "text": "33.1",
+   "anchors": [
+    "33.1% endothelial"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "Endothelial"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "vno_vsmc_n",
+   "text": "1,338",
+   "anchors": [
+    "(n = 1,338)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "VSMC_Pericyte"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "vno_fib_npy1r",
+   "text": "3.1",
+   "anchors": [
+    "3.1% of fibroblasts"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "Fibroblast"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "vno_fib_n",
+   "text": "1,336",
+   "anchors": [
+    "(n = 1,336)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "Fibroblast"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "vno_oec_n",
+   "text": "586",
+   "anchors": [
+    "(n = 586)"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "OEC"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "vno_oec_npy",
+   "text": "1.7",
+   "anchors": [
+    "Npy at 1.7%"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "OEC"
+     },
+     "Npy"
+    ]
+   }
+  },
+  {
+   "id": "lib_per_age",
+   "text": "1",
+   "anchors": [
+    "n = 1 biological library"
+   ],
+   "literal": "GEO GSE239876 lists one 10x sample per age; not a workbook value"
+  },
+  {
+   "id": "fib_p4",
+   "text": "2,197",
+   "anchors": [
+    "from 2,197 at P4-7"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "Fibroblast"
+     },
+     "P4-7"
+    ]
+   }
+  },
+  {
+   "id": "fib_p14",
+   "text": "172",
+   "anchors": [
+    "to 172 at P14"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "Fibroblast"
+     },
+     "P14"
+    ]
+   }
+  },
+  {
+   "id": "fib_p28",
+   "text": "14",
+   "anchors": [
+    "and 14 at P28"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "Fibroblast"
+     },
+     "P28"
+    ]
+   }
+  },
+  {
+   "id": "endo_p4",
+   "text": "782",
+   "anchors": [
+    "from 782 to 346 and 9"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "Endothelial"
+     },
+     "P4-7"
+    ]
+   }
+  },
+  {
+   "id": "endo_p14",
+   "text": "346",
+   "anchors": [
+    "from 782 to 346 and 9"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "Endothelial"
+     },
+     "P14"
+    ]
+   }
+  },
+  {
+   "id": "endo_p28",
+   "text": "9",
+   "anchors": [
+    "from 782 to 346 and 9"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "Endothelial"
+     },
+     "P28"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_p4",
+   "text": "527",
+   "anchors": [
+    "from 527 and 585 to 23"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "VSMC_Pericyte"
+     },
+     "P4-7"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_p14",
+   "text": "585",
+   "anchors": [
+    "from 527 and 585 to 23"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "VSMC_Pericyte"
+     },
+     "P14"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_p28",
+   "text": "23",
+   "anchors": [
+    "from 527 and 585 to 23",
+    "and 23 VSMC_Pericytes"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "VSMC_Pericyte"
+     },
+     "P28"
+    ]
+   }
+  },
+  {
+   "id": "oec_p4",
+   "text": "633",
+   "anchors": [
+    "from 633 and 308 to 44"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "OEC"
+     },
+     "P4-7"
+    ]
+   }
+  },
+  {
+   "id": "oec_p14",
+   "text": "308",
+   "anchors": [
+    "from 633 and 308 to 44"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "OEC"
+     },
+     "P14"
+    ]
+   }
+  },
+  {
+   "id": "oec_p28",
+   "text": "44",
+   "anchors": [
+    "from 633 and 308 to 44",
+    "just 44 OECs"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "OEC"
+     },
+     "P28"
+    ]
+   }
+  },
+  {
+   "id": "oec_npy_p4",
+   "text": "42.18",
+   "anchors": [
+    "42.18% at P4-7"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "OEC",
+      "gene": "Npy"
+     },
+     "pct_P4_7"
+    ]
+   }
+  },
+  {
+   "id": "oec_npy_p14",
+   "text": "32.47",
+   "anchors": [
+    "32.47% at P14"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "OEC",
+      "gene": "Npy"
+     },
+     "pct_P14"
+    ]
+   }
+  },
+  {
+   "id": "oec_npy_p28",
+   "text": "11.36",
+   "anchors": [
+    "11.36% at P28"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "OEC",
+      "gene": "Npy"
+     },
+     "pct_P28"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_npy1r_p4",
+   "text": "23.53",
+   "anchors": [
+    "23.53% at P4-7"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "pct_P4_7"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_npy1r_p14",
+   "text": "53.85",
+   "anchors": [
+    "53.85% at P14"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "pct_P14"
+    ]
+   }
+  },
+  {
+   "id": "vsmc_npy1r_p28",
+   "text": "69.57",
+   "anchors": [
+    "69.57% at P28"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "pct_P28"
+    ]
+   }
+  },
+  {
+   "id": "insr_p4",
+   "text": "23.39",
+   "anchors": [
+    "23.39% at P4-7"
+   ],
+   "value": {
+    "cell": [
+     "phase1_10x_age_summary",
+     {
+      "gene": "Insr",
+      "group": "P4-7"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_p14",
+   "text": "24.80",
+   "anchors": [
+    "24.80% at P14"
+   ],
+   "value": {
+    "cell": [
+     "phase1_10x_age_summary",
+     {
+      "gene": "Insr",
+      "group": "P14"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "insr_p28",
+   "text": "24.90",
+   "anchors": [
+    "24.90% at P28"
+   ],
+   "value": {
+    "cell": [
+     "phase1_10x_age_summary",
+     {
+      "gene": "Insr",
+      "group": "P28"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "mosn_insr_p4",
+   "text": "20.78",
+   "anchors": [
+    "(20.78%, 29.18%, and 24.79%)"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Insr"
+     },
+     "pct_P4_7"
+    ]
+   }
+  },
+  {
+   "id": "mosn_insr_p14",
+   "text": "29.18",
+   "anchors": [
+    "(20.78%, 29.18%, and 24.79%)"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Insr"
+     },
+     "pct_P14"
+    ]
+   }
+  },
+  {
+   "id": "mosn_insr_p28",
+   "text": "24.79",
+   "anchors": [
+    "(20.78%, 29.18%, and 24.79%)"
+   ],
+   "value": {
+    "cell": [
+     "postnatal_rewiring_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Insr"
+     },
+     "pct_P28"
+    ]
+   }
+  },
+  {
+   "id": "rbc_total",
+   "text": "13,183",
+   "anchors": [
+    "13,183 of 73,577 cells",
+    "13,183 cells in GSE239876"
+   ],
+   "value": {
+    "add": [
+     {
+      "cell": [
+       "clean_celltype_counts_by_age",
+       {
+        "cell_type_clean": "RBC"
+       },
+       "Total"
+      ]
+     },
+     {
+      "cell": [
+       "clean_celltype_counts_by_age",
+       {
+        "cell_type_clean": "Ambient_RBC_mix"
+       },
+       "Total"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rbc",
+   "text": "3,166",
+   "anchors": [
+    "3,166 RBC"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "RBC"
+     },
+     "Total"
+    ]
+   }
+  },
+  {
+   "id": "ambient",
+   "text": "10,017",
+   "anchors": [
+    "10,017 Ambient_RBC_mix"
+   ],
+   "value": {
+    "cell": [
+     "clean_celltype_counts_by_age",
+     {
+      "cell_type_clean": "Ambient_RBC_mix"
+     },
+     "Total"
+    ]
+   }
+  },
+  {
+   "id": "dan_ompb_npyr",
+   "text": "0.00",
+   "anchors": [
+    "0.00% in Daniocell ompb+"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "zebrafish_daniocell_marker_positive_osns",
+        {
+         "marker_subset": "ompb+",
+         "gene": "npy1r"
+        },
+        "pct_expressing"
+       ]
+      },
+      {
+       "cell": [
+        "zebrafish_daniocell_marker_positive_osns",
+        {
+         "marker_subset": "ompb+",
+         "gene": "npy8ar"
+        },
+        "pct_expressing"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "dan_ompb_n",
+   "text": "1,000",
+   "anchors": [
+    "cells, n = 1,000",
+    "ompb+ (1,000)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "ompb+",
+      "gene": "npy1r"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "dan_trpc_npyr",
+   "text": "0.00",
+   "anchors": [
+    "0.00% in Daniocell trpc2b+"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "zebrafish_daniocell_marker_positive_osns",
+        {
+         "marker_subset": "trpc2b+",
+         "gene": "npy1r"
+        },
+        "pct_expressing"
+       ]
+      },
+      {
+       "cell": [
+        "zebrafish_daniocell_marker_positive_osns",
+        {
+         "marker_subset": "trpc2b+",
+         "gene": "npy8ar"
+        },
+        "pct_expressing"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "dan_trpc_n",
+   "text": "330",
+   "anchors": [
+    "cells, n = 330"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "trpc2b+",
+      "gene": "npy1r"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "chen_ompb_npyr",
+   "text": "0.00",
+   "anchors": [
+    "0.00% in Chen et al. ompb+"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "zebrafish_chen2025_marker_positive_osns",
+        {
+         "condition_subset": "ALL (CTR+CAS)",
+         "marker_subset": "ompb+",
+         "gene": "npy1r"
+        },
+        "pct_expressing"
+       ]
+      },
+      {
+       "cell": [
+        "zebrafish_chen2025_marker_positive_osns",
+        {
+         "condition_subset": "ALL (CTR+CAS)",
+         "marker_subset": "ompb+",
+         "gene": "npy8ar"
+        },
+        "pct_expressing"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "chen_ompb_n",
+   "text": "3,836",
+   "anchors": [
+    "cells, n = 3,836",
+    "ompb+ (3,836)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "ompb+",
+      "gene": "npy1r"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "chen_trpc_npyr",
+   "text": "0.00",
+   "anchors": [
+    "0.00% in Chen et al. trpc2b+"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "zebrafish_chen2025_marker_positive_osns",
+        {
+         "condition_subset": "ALL (CTR+CAS)",
+         "marker_subset": "trpc2b+",
+         "gene": "npy1r"
+        },
+        "pct_expressing"
+       ]
+      },
+      {
+       "cell": [
+        "zebrafish_chen2025_marker_positive_osns",
+        {
+         "condition_subset": "ALL (CTR+CAS)",
+         "marker_subset": "trpc2b+",
+         "gene": "npy8ar"
+        },
+        "pct_expressing"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "chen_trpc_n",
+   "text": "1,508",
+   "anchors": [
+    "cells, n = 1,508"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "trpc2b+",
+      "gene": "npy1r"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy1r_k",
+   "text": "168",
+   "anchors": [
+    "only 168 cells"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_global_detection",
+     {
+      "gene": "npy1r"
+     },
+     "n_pos_cells"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy1r_pct",
+   "text": "0.0343",
+   "anchors": [
+    "168 cells (0.0343%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_global_detection",
+     {
+      "gene": "npy1r"
+     },
+     "pct_of_489k"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy1r_max",
+   "text": "2",
+   "anchors": [
+    "maximum 2 UMIs"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_global_detection",
+     {
+      "gene": "npy1r"
+     },
+     "max_umi"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy1r_mean",
+   "text": "1.03",
+   "anchors": [
+    "mean 1.03 UMIs"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_global_detection",
+     {
+      "gene": "npy1r"
+     },
+     "mean_umi_in_pos"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy8ar_k",
+   "text": "153",
+   "anchors": [
+    "npy8ar in 153 cells"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_global_detection",
+     {
+      "gene": "npy8ar"
+     },
+     "n_pos_cells"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy8ar_pct",
+   "text": "0.0312",
+   "anchors": [
+    "153 cells (0.0312%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_global_detection",
+     {
+      "gene": "npy8ar"
+     },
+     "pct_of_489k"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy8ar_max",
+   "text": "3",
+   "anchors": [
+    "maximum 3 UMIs"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_global_detection",
+     {
+      "gene": "npy8ar"
+     },
+     "max_umi"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy2r_t2",
+   "text": "41.2",
+   "anchors": [
+    "41.2% of tast.2"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_oe_pct_expressing",
+     {
+      "clust": "tast.2"
+     },
+     "npy2r"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy2r_t8",
+   "text": "36.8",
+   "anchors": [
+    "36.8% of tast.8"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_oe_pct_expressing",
+     {
+      "clust": "tast.8"
+     },
+     "npy2r"
+    ]
+   }
+  },
+  {
+   "id": "dan_npy2r_t20",
+   "text": "44.4",
+   "anchors": [
+    "44.4% of tast.20"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_oe_pct_expressing",
+     {
+      "clust": "tast.20"
+     },
+     "npy2r"
+    ]
+   }
+  },
+  {
+   "id": "chen_npy_k",
+   "text": "6",
+   "anchors": [
+    "detected in 6 of 10,592"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_global_detection",
+     {
+      "gene": "npy"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "chen_npy_pct",
+   "text": "0.06",
+   "anchors": [
+    "cells (0.06%) and gnaq",
+    "(0.06% globally"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_global_detection",
+     {
+      "gene": "npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "chen_gnaq_k",
+   "text": "25",
+   "anchors": [
+    "gnaq in 25 cells"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_global_detection",
+     {
+      "gene": "gnaq"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "chen_gnaq_pct",
+   "text": "0.24",
+   "anchors": [
+    "25 cells (0.24%)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_global_detection",
+     {
+      "gene": "gnaq"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "chen_trpc_insra",
+   "text": "4.71",
+   "anchors": [
+    "4.71% and 6.17% of trpc2b+"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "trpc2b+",
+      "gene": "insra"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "chen_trpc_insrb",
+   "text": "6.17",
+   "anchors": [
+    "4.71% and 6.17% of trpc2b+"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "trpc2b+",
+      "gene": "insrb"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "chen_ompb_insra",
+   "text": "4.93",
+   "anchors": [
+    "4.93% and 7.56% of ompb+",
+    "0.16% 4.93% / 7.56%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "ompb+",
+      "gene": "insra"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "chen_ompb_insrb",
+   "text": "7.56",
+   "anchors": [
+    "4.93% and 7.56% of ompb+",
+    "0.16% 4.93% / 7.56%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "ompb+",
+      "gene": "insrb"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "dan_trpc_insra",
+   "text": "14.55",
+   "anchors": [
+    "14.55% and 23.33% of trpc2b+"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "trpc2b+",
+      "gene": "insra"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "dan_trpc_plcb3",
+   "text": "23.33",
+   "anchors": [
+    "14.55% and 23.33% of trpc2b+"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "trpc2b+",
+      "gene": "plcb3"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "dan_ompb_insra",
+   "text": "11.70",
+   "anchors": [
+    "11.70% and 17.90% of ompb+",
+    "3.80% 11.70% / 3.30%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "ompb+",
+      "gene": "insra"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "dan_ompb_plcb3",
+   "text": "17.90",
+   "anchors": [
+    "11.70% and 17.90% of ompb+",
+    "0.00% 17.90% 3.80%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "ompb+",
+      "gene": "plcb3"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy1r_k",
+   "text": "3",
+   "anchors": [
+    "6.38% (3/47) in larval",
+    "detected in 3/47 single cells",
+    "OMP+ OSNs (3/47)",
+    "(6.38%, 3/47 by Fluidigm"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy1r"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_n_frac",
+   "text": "47",
+   "anchors": [
+    "6.38% (3/47) in larval",
+    "detected in 3/47 single cells",
+    "OMP+ OSNs (3/47)",
+    "(6.38%, 3/47 by Fluidigm",
+    "(4.26%, 2/47)",
+    "(2.13%, 1/47)",
+    "In the same 47 cells",
+    "2/47 at >=5 reads",
+    "1/47 at >=10 reads",
+    "0/47 at >=5 reads",
+    "ins 0/47",
+    "hbaa1 0/47",
+    "n = 47 vs. 140",
+    "GSE103692 (n = 47)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy1r"
+     },
+     "n_samples"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy1r_lo",
+   "text": "2.19",
+   "anchors": [
+    "CI 2.19-17.16%"
+   ],
+   "value": {
+    "cell": [
+     "cross_species_high_depth_npy1r_comparison",
+     {
+      "dataset_population": "Zebrafish larval OMP+ OSN (GSE103692)"
+     },
+     "wilson_95_lo"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy1r_hi",
+   "text": "17.16",
+   "anchors": [
+    "CI 2.19-17.16%"
+   ],
+   "value": {
+    "cell": [
+     "cross_species_high_depth_npy1r_comparison",
+     {
+      "dataset_population": "Zebrafish larval OMP+ OSN (GSE103692)"
+     },
+     "wilson_95_hi"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy1r_max",
+   "text": "11",
+   "anchors": [
+    "maximum 11 reads"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy1r"
+     },
+     "max_count"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy1r_mean",
+   "text": "5.67",
+   "anchors": [
+    "mean 5.67 in positive"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy1r"
+     },
+     "mean_in_pos"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy8ar",
+   "text": "4.26",
+   "anchors": [
+    "npy8ar (4.26%, 2/47)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy8ar"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy8ar_k",
+   "text": "2",
+   "anchors": [
+    "npy8ar (4.26%, 2/47)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy8ar"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy",
+   "text": "2.13",
+   "anchors": [
+    "npy (2.13%, 1/47)",
+    "OSN (47) 2.13% 6.38%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy_k",
+   "text": "1",
+   "anchors": [
+    "npy (2.13%, 1/47)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_gnaq",
+   "text": "17.02",
+   "anchors": [
+    "gnaq (17.02%)",
+    "42.55% 17.02% 42.55%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "gnaq"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_plcb3",
+   "text": "42.55",
+   "anchors": [
+    "plcb3 (42.55%)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "plcb3"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_insra",
+   "text": "42.55",
+   "anchors": [
+    "insra (42.55%)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "insra"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_insrb",
+   "text": "85.11",
+   "anchors": [
+    "insrb (85.11%)",
+    "42.55% / 85.11%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "insrb"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_npy1r_k",
+   "text": "5",
+   "anchors": [
+    "Npy1r in 5/140 mOSNs",
+    "mOSNs (5/140)",
+    "(3.57%, 5/140 by",
+    "3.57% (5/140) in mouse"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "mOSN"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_n",
+   "text": "140",
+   "anchors": [
+    "Npy1r in 5/140 mOSNs",
+    "mOSNs (5/140)",
+    "(3.57%, 5/140 by",
+    "mOSNs (7/140)",
+    "mOSNs (42/140)",
+    "mOSNs (10/140)",
+    "Smart-seq2 mOSN (140)",
+    "3.57% (5/140) in mouse",
+    "4/140 at >=1 FPKM",
+    "2/140 at >=5 FPKM",
+    "strictly absent (0/140",
+    "0.71% (1/140 each",
+    "n = 47 vs. 140",
+    "mOSNs (n = 140)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "mOSN"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_lo",
+   "text": "1.53",
+   "anchors": [
+    "CI 1.53-8.09%"
+   ],
+   "value": {
+    "cell": [
+     "cross_species_high_depth_npy1r_comparison",
+     {
+      "dataset_population": "Mouse mOSN (GSE239969 LiMCA RNA)"
+     },
+     "wilson_95_lo"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_hi",
+   "text": "8.09",
+   "anchors": [
+    "CI 1.53-8.09%"
+   ],
+   "value": {
+    "cell": [
+     "cross_species_high_depth_npy1r_comparison",
+     {
+      "dataset_population": "Mouse mOSN (GSE239969 LiMCA RNA)"
+     },
+     "wilson_95_hi"
+    ]
+   }
+  },
+  {
+   "id": "ss2_inp_k",
+   "text": "2",
+   "anchors": [
+    "and 2/25 INPs"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "INP"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_inp_n",
+   "text": "25",
+   "anchors": [
+    "and 2/25 INPs"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "INP"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "ss2_inp_pct",
+   "text": "8.00",
+   "anchors": [
+    "INPs (8.00%"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "INP"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_inp_lo",
+   "text": "2.22",
+   "anchors": [
+    "CI 2.22-24.97%"
+   ],
+   "value": {
+    "cell": [
+     "cross_species_high_depth_npy1r_comparison",
+     {
+      "dataset_population": "Mouse INP (GSE239969 LiMCA RNA)"
+     },
+     "wilson_95_lo"
+    ]
+   }
+  },
+  {
+   "id": "ss2_inp_hi",
+   "text": "24.97",
+   "anchors": [
+    "CI 2.22-24.97%"
+   ],
+   "value": {
+    "cell": [
+     "cross_species_high_depth_npy1r_comparison",
+     {
+      "dataset_population": "Mouse INP (GSE239969 LiMCA RNA)"
+     },
+     "wilson_95_hi"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bow_pct",
+   "text": "9.23",
+   "anchors": [
+    "9.23% of Bowman's gland"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "Bowmans"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bow_k",
+   "text": "6",
+   "anchors": [
+    "gland cells (6/65)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "Bowmans"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bow_n",
+   "text": "65",
+   "anchors": [
+    "gland cells (6/65)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "Bowmans"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "ss2_sus_pct",
+   "text": "9.09",
+   "anchors": [
+    "9.09% of SUS"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "SUS"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_sus_k",
+   "text": "2",
+   "anchors": [
+    "SUS cells (2/22)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "SUS"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_sus_n",
+   "text": "22",
+   "anchors": [
+    "SUS cells (2/22)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "SUS"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "ss2_oec_npy",
+   "text": "30.30",
+   "anchors": [
+    "30.30% of OECs"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy",
+      "group": "OEC"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_oec_npy_k",
+   "text": "10",
+   "anchors": [
+    "OECs (10/33)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy",
+      "group": "OEC"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_oec_n",
+   "text": "33",
+   "anchors": [
+    "OECs (10/33)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy",
+      "group": "OEC"
+     },
+     "n_cells"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_npy",
+   "text": "5.00",
+   "anchors": [
+    "5.00% of mOSNs",
+    "mOSN (140) 5.00%"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy",
+      "group": "mOSN"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_npy_k",
+   "text": "7",
+   "anchors": [
+    "mOSNs (7/140)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy",
+      "group": "mOSN"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_insr",
+   "text": "30.00",
+   "anchors": [
+    "30.00% of mOSNs",
+    "24.29% 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Insr",
+      "group": "mOSN"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_insr_k",
+   "text": "42",
+   "anchors": [
+    "mOSNs (42/140)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Insr",
+      "group": "mOSN"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_trpc2",
+   "text": "7.14",
+   "anchors": [
+    "Trpc2 in 7.14%",
+    "detected in 7.14% of mouse"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Trpc2",
+      "group": "mOSN"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ss2_mosn_trpc2_k",
+   "text": "10",
+   "anchors": [
+    "mOSNs (10/140)"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Trpc2",
+      "group": "mOSN"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "disc_range_lo",
+   "text": "0.0",
+   "anchors": [
+    "VSNs (0.0% to 0.3%)"
+   ],
+   "value": {
+    "min": {
+     "list": [
+      {
+       "cell": [
+        "wu2024_10x_moe_by_lineage_stats",
+        {
+         "cell_type": "mOSN",
+         "gene": "Npy1r"
+        },
+        "pct_expressing"
+       ]
+      },
+      {
+       "cell": [
+        "GSE151346_adult_WOM_pct_expressing",
+        {
+         "cell_type": "mOSN"
+        },
+        "Npy1r"
+       ]
+      },
+      {
+       "cell": [
+        "GSE190330_VNO_pct_expressing",
+        {
+         "cell_type": "mVSN_apical"
+        },
+        "Npy1r"
+       ]
+      },
+      {
+       "cell": [
+        "GSE190330_VNO_pct_expressing",
+        {
+         "cell_type": "mVSN_basal"
+        },
+        "Npy1r"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "disc_range_hi",
+   "text": "0.3",
+   "anchors": [
+    "VSNs (0.0% to 0.3%)"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "wu2024_10x_moe_by_lineage_stats",
+        {
+         "cell_type": "mOSN",
+         "gene": "Npy1r"
+        },
+        "pct_expressing"
+       ]
+      },
+      {
+       "cell": [
+        "GSE151346_adult_WOM_pct_expressing",
+        {
+         "cell_type": "mOSN"
+        },
+        "Npy1r"
+       ]
+      },
+      {
+       "cell": [
+        "GSE190330_VNO_pct_expressing",
+        {
+         "cell_type": "mVSN_apical"
+        },
+        "Npy1r"
+       ]
+      },
+      {
+       "cell": [
+        "GSE190330_VNO_pct_expressing",
+        {
+         "cell_type": "mVSN_basal"
+        },
+        "Npy1r"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "brush_npy",
+   "text": "0.22",
+   "anchors": [
+    "0.22% in MV_Brush"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "MV_Brush",
+      "gene": "Npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "vno_raw",
+   "text": "24,084",
+   "anchors": [
+    "24,084 raw P60"
+   ],
+   "value": {
+    "cell": [
+     "dataset_qc_cell_counts",
+     {
+      "accession": "GSE190330"
+     },
+     "raw_cells"
+    ]
+   }
+  },
+  {
+   "id": "chen_raw",
+   "text": "13,970",
+   "anchors": [
+    "13,970 raw cells"
+   ],
+   "value": {
+    "cell": [
+     "dataset_qc_cell_counts",
+     {
+      "accession": "GSE283486"
+     },
+     "raw_cells"
+    ]
+   }
+  },
+  {
+   "id": "qc_umi",
+   "text": "500",
+   "anchors": [
+    ">=500 UMIs"
+   ],
+   "literal": "QC threshold in 08_phase3_external_validation.py"
+  },
+  {
+   "id": "qc_genes",
+   "text": "200",
+   "anchors": [
+    ">=200 genes"
+   ],
+   "literal": "QC threshold in 08_phase3_external_validation.py"
+  },
+  {
+   "id": "qc_chen_lo",
+   "text": "250",
+   "anchors": [
+    "using 250 <= n_genes"
+   ],
+   "literal": "QC threshold in 10e_phase3c_chen2025_zf_oe.py"
+  },
+  {
+   "id": "qc_chen_hi",
+   "text": "2,500",
+   "anchors": [
+    "n_genes <= 2,500"
+   ],
+   "literal": "QC threshold in 10e_phase3c_chen2025_zf_oe.py"
+  },
+  {
+   "id": "qc_chen_mt",
+   "text": "15",
+   "anchors": [
+    "percentage <= 15%"
+   ],
+   "literal": "QC threshold in 10e_phase3c_chen2025_zf_oe.py"
+  },
+  {
+   "id": "pct_formula",
+   "text": "100",
+   "anchors": [
+    "computed as 100 x"
+   ],
+   "literal": "factor in the percentage formula"
+  },
+  {
+   "id": "t1_wu_mosn_Npy",
+   "text": "0.28",
+   "anchors": [
+    "mOSN (26,009) 0.28% 0.11% 0.07% 11.55% 25.70%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_mosn_Npy1r",
+   "text": "0.11",
+   "anchors": [
+    "mOSN (26,009) 0.28% 0.11% 0.07% 11.55% 25.70%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_mosn_Plcb2",
+   "text": "0.07",
+   "anchors": [
+    "mOSN (26,009) 0.28% 0.11% 0.07% 11.55% 25.70%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Plcb2"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_mosn_Gnaq",
+   "text": "11.55",
+   "anchors": [
+    "mOSN (26,009) 0.28% 0.11% 0.07% 11.55% 25.70%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Gnaq"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_mosn_Insr",
+   "text": "25.70",
+   "anchors": [
+    "mOSN (26,009) 0.28% 0.11% 0.07% 11.55% 25.70%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "mOSN",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_vsmc_Npy",
+   "text": "2.56",
+   "anchors": [
+    "VSMC_Pericyte (1,135) 2.56% 40.09% 0.88% 21.32% 19.74%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_vsmc_Npy1r",
+   "text": "40.09",
+   "anchors": [
+    "VSMC_Pericyte (1,135) 2.56% 40.09% 0.88% 21.32% 19.74%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_vsmc_Plcb2",
+   "text": "0.88",
+   "anchors": [
+    "VSMC_Pericyte (1,135) 2.56% 40.09% 0.88% 21.32% 19.74%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Plcb2"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_vsmc_Gnaq",
+   "text": "21.32",
+   "anchors": [
+    "VSMC_Pericyte (1,135) 2.56% 40.09% 0.88% 21.32% 19.74%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Gnaq"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wu_vsmc_Insr",
+   "text": "19.74",
+   "anchors": [
+    "VSMC_Pericyte (1,135) 2.56% 40.09% 0.88% 21.32% 19.74%"
+   ],
+   "value": {
+    "cell": [
+     "wu2024_10x_moe_by_lineage_stats",
+     {
+      "cell_type": "VSMC_Pericyte",
+      "gene": "Insr"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_ss2_Npy1r",
+   "text": "3.57",
+   "anchors": [
+    "mOSN (140) 5.00% 3.57% 4.29% 24.29% 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "mOSN"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_ss2_Plcb2",
+   "text": "4.29",
+   "anchors": [
+    "mOSN (140) 5.00% 3.57% 4.29% 24.29% 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Plcb2",
+      "group": "mOSN"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_ss2_Gnaq",
+   "text": "24.29",
+   "anchors": [
+    "mOSN (140) 5.00% 3.57% 4.29% 24.29% 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Gnaq",
+      "group": "mOSN"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_wom_Npy",
+   "text": "0.0",
+   "anchors": [
+    "mOSN (17,666) 0.0% 0.0% 0.0% 5.2% 2.7%"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Npy"
+    ]
+   },
+   "nth": 1
+  },
+  {
+   "id": "t1_wom_Npy1r",
+   "text": "0.0",
+   "anchors": [
+    "mOSN (17,666) 0.0% 0.0% 0.0% 5.2% 2.7%"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Npy1r"
+    ]
+   },
+   "nth": 2
+  },
+  {
+   "id": "t1_wom_Plcb2",
+   "text": "0.0",
+   "anchors": [
+    "mOSN (17,666) 0.0% 0.0% 0.0% 5.2% 2.7%"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Plcb2"
+    ]
+   },
+   "nth": 3
+  },
+  {
+   "id": "t1_wom_Gnaq",
+   "text": "5.2",
+   "anchors": [
+    "mOSN (17,666) 0.0% 0.0% 0.0% 5.2% 2.7%"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Gnaq"
+    ]
+   }
+  },
+  {
+   "id": "t1_wom_Insr",
+   "text": "2.7",
+   "anchors": [
+    "mOSN (17,666) 0.0% 0.0% 0.0% 5.2% 2.7%"
+   ],
+   "value": {
+    "cell": [
+     "GSE151346_adult_WOM_pct_expressing",
+     {
+      "cell_type": "mOSN"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "t1_vno_Npy",
+   "text": "0.2",
+   "anchors": [
+    "mVSN_apical (2,364) 0.2% 0.3% 22.3% 26.6% 33.9%"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Npy"
+    ]
+   }
+  },
+  {
+   "id": "t1_vno_Npy1r",
+   "text": "0.3",
+   "anchors": [
+    "mVSN_apical (2,364) 0.2% 0.3% 22.3% 26.6% 33.9%"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Npy1r"
+    ]
+   }
+  },
+  {
+   "id": "t1_vno_Plcb2",
+   "text": "22.3",
+   "anchors": [
+    "mVSN_apical (2,364) 0.2% 0.3% 22.3% 26.6% 33.9%"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Plcb2"
+    ]
+   }
+  },
+  {
+   "id": "t1_vno_Gnaq",
+   "text": "26.6",
+   "anchors": [
+    "mVSN_apical (2,364) 0.2% 0.3% 22.3% 26.6% 33.9%"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Gnaq"
+    ]
+   }
+  },
+  {
+   "id": "t1_vno_Insr",
+   "text": "33.9",
+   "anchors": [
+    "mVSN_apical (2,364) 0.2% 0.3% 22.3% 26.6% 33.9%"
+   ],
+   "value": {
+    "cell": [
+     "GSE190330_VNO_pct_expressing",
+     {
+      "cell_type": "mVSN_apical"
+     },
+     "Insr"
+    ]
+   }
+  },
+  {
+   "id": "t1_dan_npy",
+   "text": "0.20",
+   "anchors": [
+    "ompb+ (1,000) 0.20% 0.00% 17.90% 3.80% 11.70% / 3.30%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "ompb+",
+      "gene": "npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_dan_npy1r",
+   "text": "0.00",
+   "anchors": [
+    "ompb+ (1,000) 0.20% 0.00% 17.90% 3.80% 11.70% / 3.30%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "ompb+",
+      "gene": "npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_dan_gnaq",
+   "text": "3.80",
+   "anchors": [
+    "ompb+ (1,000) 0.20% 0.00% 17.90% 3.80% 11.70% / 3.30%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "ompb+",
+      "gene": "gnaq"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_dan_insrb",
+   "text": "3.30",
+   "anchors": [
+    "ompb+ (1,000) 0.20% 0.00% 17.90% 3.80% 11.70% / 3.30%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_daniocell_marker_positive_osns",
+     {
+      "marker_subset": "ompb+",
+      "gene": "insrb"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_chen_npy",
+   "text": "0.08",
+   "anchors": [
+    "ompb+ (3,836) 0.08% 0.00% 2.45% 0.16% 4.93% / 7.56%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "ompb+",
+      "gene": "npy"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_chen_npy1r",
+   "text": "0.00",
+   "anchors": [
+    "ompb+ (3,836) 0.08% 0.00% 2.45% 0.16% 4.93% / 7.56%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "ompb+",
+      "gene": "npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_chen_plcb3",
+   "text": "2.45",
+   "anchors": [
+    "ompb+ (3,836) 0.08% 0.00% 2.45% 0.16% 4.93% / 7.56%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "ompb+",
+      "gene": "plcb3"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_chen_gnaq",
+   "text": "0.16",
+   "anchors": [
+    "ompb+ (3,836) 0.08% 0.00% 2.45% 0.16% 4.93% / 7.56%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_chen2025_marker_positive_osns",
+     {
+      "condition_subset": "ALL (CTR+CAS)",
+      "marker_subset": "ompb+",
+      "gene": "gnaq"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_c1_npy1r",
+   "text": "6.38",
+   "anchors": [
+    "OSN (47) 2.13% 6.38% 42.55% 17.02% 42.55% / 85.11%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "t1_c1_plcb3",
+   "text": "42.55",
+   "anchors": [
+    "OSN (47) 2.13% 6.38% 42.55% 17.02% 42.55% / 85.11%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "plcb3"
+     },
+     "pct_expressing"
+    ]
+   },
+   "nth": 1
+  },
+  {
+   "id": "t1_c1_insra",
+   "text": "42.55",
+   "anchors": [
+    "OSN (47) 2.13% 6.38% 42.55% 17.02% 42.55% / 85.11%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "insra"
+     },
+     "pct_expressing"
+    ]
+   },
+   "nth": 2
+  },
+  {
+   "id": "c1_bulk_npy1r_k",
+   "text": "0",
+   "anchors": [
+    "OSNs (0/3 in companion bulk",
+    "samples were 0/3 (0.00%)",
+    "Fluidigm C1; 0/3 in bulk"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_bulk",
+     {
+      "gene": "npy1r"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "c1_bulk_npy1r_n",
+   "text": "3",
+   "anchors": [
+    "OSNs (0/3 in companion bulk",
+    "samples were 0/3 (0.00%)",
+    "Fluidigm C1; 0/3 in bulk"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_bulk",
+     {
+      "gene": "npy1r"
+     },
+     "n_samples"
+    ]
+   }
+  },
+  {
+   "id": "c1_bulk_npy1r_pct",
+   "text": "0.00",
+   "anchors": [
+    "samples were 0/3 (0.00%)"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_bulk",
+     {
+      "gene": "npy1r"
+     },
+     "pct_expressing"
+    ]
+   }
+  },
+  {
+   "id": "abs_mouse_bg_lo",
+   "text": "0.00",
+   "anchors": [
+    "(0.00% to 8.57% for non-OSN"
+   ],
+   "value": {
+    "min": {
+     "column": [
+      "mouse_gse239969_smartseq2_background_controls",
+      {
+       "role": "negative_control"
+      },
+      "pct_gt0"
+     ]
+    }
+   }
+  },
+  {
+   "id": "abs_mouse_bg_hi",
+   "text": "8.57",
+   "anchors": [
+    "(0.00% to 8.57% for non-OSN"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Myh11"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "abs_zf_bg_lo",
+   "text": "0.00",
+   "anchors": [
+    "and 0.00% to 17.02% in zebrafish"
+   ],
+   "value": {
+    "min": {
+     "column": [
+      "zebrafish_gse103692_background_controls",
+      {
+       "role": "negative_control"
+      },
+      "pct_gt0"
+     ]
+    }
+   }
+  },
+  {
+   "id": "abs_zf_bg_hi",
+   "text": "17.02",
+   "anchors": [
+    "and 0.00% to 17.02% in zebrafish"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "rho"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "dan_stage_lo",
+   "text": "14",
+   "anchors": [
+    "across 14 to 120 hpf"
+   ],
+   "literal": "minimum stage.group (14-21 hpf) in zebrafish_daniocell_tast_method_stage"
+  },
+  {
+   "id": "dan_stage_hi",
+   "text": "120",
+   "anchors": [
+    "across 14 to 120 hpf"
+   ],
+   "literal": "maximum stage.group (120 hpf) in zebrafish_daniocell_tast_method_stage"
+  },
+  {
+   "id": "c1_npy1r_ge5_k",
+   "text": "2",
+   "anchors": [
+    "2/47 at >=5 reads"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "npy1r"
+     },
+     "n_ge5"
+    ]
+   }
+  },
+  {
+   "id": "c1_npy1r_ge10_k",
+   "text": "1",
+   "anchors": [
+    "1/47 at >=10 reads"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "npy1r"
+     },
+     "n_ge10"
+    ]
+   }
+  },
+  {
+   "id": "c1_thr_5",
+   "text": "5",
+   "anchors": [
+    "at >=5 reads"
+   ],
+   "literal": "read-count threshold (>=5 reads) in zebrafish_gse103692_background_controls"
+  },
+  {
+   "id": "c1_thr_10",
+   "text": "10",
+   "anchors": [
+    "at >=10 reads"
+   ],
+   "literal": "read-count threshold (>=10 reads) in zebrafish_gse103692_background_controls"
+  },
+  {
+   "id": "c1_npy_max1",
+   "text": "1",
+   "anchors": [
+    "maximum 1 read;"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "zebrafish_gse103692_background_controls",
+        {
+         "gene": "npy8ar"
+        },
+        "max_count"
+       ]
+      },
+      {
+       "cell": [
+        "zebrafish_gse103692_background_controls",
+        {
+         "gene": "npy"
+        },
+        "max_count"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_npy_ge5_0",
+   "text": "0",
+   "anchors": [
+    "0/47 at >=5 reads"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "zebrafish_gse103692_background_controls",
+        {
+         "gene": "npy8ar"
+        },
+        "n_ge5"
+       ]
+      },
+      {
+       "cell": [
+        "zebrafish_gse103692_background_controls",
+        {
+         "gene": "npy"
+        },
+        "n_ge5"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_bg_zero_pct",
+   "text": "0.00",
+   "anchors": [
+    "remained at 0.00% (ins"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "zebrafish_gse103692_background_controls",
+        {
+         "gene": "ins"
+        },
+        "pct_gt0"
+       ]
+      },
+      {
+       "cell": [
+        "zebrafish_gse103692_background_controls",
+        {
+         "gene": "hbaa1"
+        },
+        "pct_gt0"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_bg_ins_k",
+   "text": "0",
+   "anchors": [
+    "ins 0/47"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "ins"
+     },
+     "n_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_hbaa1_k",
+   "text": "0",
+   "anchors": [
+    "hbaa1 0/47"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "hbaa1"
+     },
+     "n_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_rng_lo",
+   "text": "2.13",
+   "anchors": [
+    "across 2.13% to 17.02%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "myod1"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_rng_hi",
+   "text": "17.02",
+   "anchors": [
+    "across 2.13% to 17.02%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "rho"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_myod1",
+   "text": "2.13",
+   "anchors": [
+    "myod1 2.13%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "myod1"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_opn1lw1",
+   "text": "2.13",
+   "anchors": [
+    "opn1lw1 2.13%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "opn1lw1"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_fabp10a",
+   "text": "4.26",
+   "anchors": [
+    "fabp10a 4.26%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "fabp10a"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_gcga",
+   "text": "8.51",
+   "anchors": [
+    "gcga 8.51%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "gcga"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_rho",
+   "text": "17.02",
+   "anchors": [
+    "rho 17.02%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "rho"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_acta2",
+   "text": "29.79",
+   "anchors": [
+    "acta2 29.79%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "acta2"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_col1a1a",
+   "text": "31.91",
+   "anchors": [
+    "col1a1a 31.91%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "col1a1a"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "c1_bg_krt4",
+   "text": "42.55",
+   "anchors": [
+    "krt4 42.55%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_background_controls",
+     {
+      "gene": "krt4"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_npy1r_max",
+   "text": "11.11",
+   "anchors": [
+    "maximum 11.11 FPKM"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Npy1r"
+     },
+     "max_fpkm"
+    ]
+   }
+  },
+  {
+   "id": "ss2_npy1r_ge1_k",
+   "text": "4",
+   "anchors": [
+    "4/140 at >=1 FPKM"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Npy1r"
+     },
+     "n_ge1_fpkm"
+    ]
+   }
+  },
+  {
+   "id": "ss2_npy1r_ge5_k",
+   "text": "2",
+   "anchors": [
+    "2/140 at >=5 FPKM"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Npy1r"
+     },
+     "n_ge5_fpkm"
+    ]
+   }
+  },
+  {
+   "id": "ss2_thr_1",
+   "text": "1",
+   "anchors": [
+    "at >=1 FPKM"
+   ],
+   "literal": "FPKM threshold (>=1 FPKM) in mouse_gse239969_smartseq2_background_controls"
+  },
+  {
+   "id": "ss2_thr_5",
+   "text": "5",
+   "anchors": [
+    "at >=5 FPKM"
+   ],
+   "literal": "FPKM threshold (>=5 FPKM) in mouse_gse239969_smartseq2_background_controls"
+  },
+  {
+   "id": "ss2_bg_zero_k",
+   "text": "0",
+   "anchors": [
+    "strictly absent (0/140"
+   ],
+   "value": {
+    "max": {
+     "list": [
+      {
+       "cell": [
+        "mouse_gse239969_smartseq2_background_controls",
+        {
+         "gene": "Npy5r"
+        },
+        "n_gt0"
+       ]
+      },
+      {
+       "cell": [
+        "mouse_gse239969_smartseq2_background_controls",
+        {
+         "gene": "Hcrtr1"
+        },
+        "n_gt0"
+       ]
+      },
+      {
+       "cell": [
+        "mouse_gse239969_smartseq2_background_controls",
+        {
+         "gene": "Cckbr"
+        },
+        "n_gt0"
+       ]
+      },
+      {
+       "cell": [
+        "mouse_gse239969_smartseq2_background_controls",
+        {
+         "gene": "Myod1"
+        },
+        "n_gt0"
+       ]
+      },
+      {
+       "cell": [
+        "mouse_gse239969_smartseq2_background_controls",
+        {
+         "gene": "Sftpc"
+        },
+        "n_gt0"
+       ]
+      },
+      {
+       "cell": [
+        "mouse_gse239969_smartseq2_background_controls",
+        {
+         "gene": "Afp"
+        },
+        "n_gt0"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "ss2_bg_zero_pct",
+   "text": "0.00",
+   "anchors": [
+    "0/140, 0.00%: Npy5r"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Npy5r"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bg_one_pct",
+   "text": "0.71",
+   "anchors": [
+    "appeared at 0.71% (1/140"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Ins1"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bg_one_k",
+   "text": "1",
+   "anchors": [
+    "0.71% (1/140 each"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Ins1"
+     },
+     "n_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bg_rng_lo",
+   "text": "8.57",
+   "anchors": [
+    "appeared at 8.57% to 50.71%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Myh11"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bg_rng_hi",
+   "text": "50.71",
+   "anchors": [
+    "appeared at 8.57% to 50.71%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Hbb-bs"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bg_myh11",
+   "text": "8.57",
+   "anchors": [
+    "Myh11 8.57%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Myh11"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bg_pecam1",
+   "text": "10.00",
+   "anchors": [
+    "Pecam1 10.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Pecam1"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bg_acta2",
+   "text": "30.00",
+   "anchors": [
+    "Acta2 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Acta2"
+     },
+     "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_bg_hbb",
+   "text": "50.71",
+   "anchors": [
+    "Hbb-bs 50.71%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_smartseq2_background_controls",
+     {
+      "gene": "Hbb-bs"
+     },
+     "pct_gt0"
+    ]
+   }
+  }
+ ]
+}

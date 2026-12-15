@@ -20,7 +20,7 @@ All raw and processed input datasets are publicly available from NCBI GEO (no ra
 | `GSE151346` | Brann et al., 2020 (*Sci. Adv.*) | Adult mouse whole olfactory mucosa (WOM) | 10x scRNA-seq | 29,585 cells |
 | `GSE190330` | Katreddi et al., 2022 (*eLife*) | Mouse vomeronasal organ (VNO) | 10x scRNA-seq | 23,891 post-QC cells |
 | `GSE283486` | Chen et al., 2025 (*Water Biol. Secur.*) | Adult zebrafish OE (CTR + CAS) | 10x scRNA-seq | 10,592 post-QC cells |
-| `GSE223922` | Sur et al., 2023 (*Dev. Cell*, Daniocell) | Larval zebrafish (3-120 hpf) | Drop-seq | 489,686 total (4,131 olfactory/taste) |
+| `GSE223922` | Sur et al., 2023 (*Dev. Cell*, Daniocell) | Larval zebrafish (14-120 hpf `tast` subset) | 10x Chromium 3' v3.1 (4,131/4,131 `tast` cells) | 489,686 total (4,131 olfactory/taste) |
 | `GSE103692` | Dang et al., 2018 (*PLoS Genet.*) | Larval zebrafish OMP+ OSNs | Fluidigm C1 scRNA-seq | 47 single cells + 3 bulk |
 
 ## Environment Setup

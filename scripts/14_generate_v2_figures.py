@@ -68,9 +68,9 @@ def make_fig1():
     # Panel C: Katreddi et al. 10x VNO
     vno = pd.read_csv(RES_P3 / "GSE190330_VNO_pct_expressing.csv", index_col=0)
     vno_order = [c for c in ["OEC", "VSMC_Pericyte", "Fibroblast", "SUS", "Progenitor_INP_GBC", "iVSN", "mVSN_apical", "mVSN_basal"] if c in vno.index]
-    vno_pct = vno.loc[vno_order, genes]
+    vno_pct = vno.loc[vno_order, genes].rename(index={"Progenitor_INP_GBC": "GBC/INP"})
 
-    fig, axes = plt.subplots(1, 3, figsize=(14.2, 5.0), gridspec_kw={"wspace": 0.48})
+    fig, axes = plt.subplots(1, 3, figsize=(14.2, 5.0), gridspec_kw={"wspace": 0.58})
     panels = [
         (axes[0], wu_pct, "A. Mouse MOE (Wu et al., 10x, n=73,577)"),
         (axes[1], wom_pct, "B. Adult WOM (Brann et al., Drop-seq, n=29,585)"),
@@ -146,7 +146,7 @@ def make_fig2():
 
     r_dan = dan_m[(dan_m["marker_subset"] == "ompb+") & (dan_m["gene"] == "npy1r")].iloc[0]
     lo, hi = wilson_ci(int(r_dan["n_expressing"]), int(r_dan["n_cells"]))
-    entries.append(("Zebrafish larval ompb+ OSN (Drop-seq)", int(r_dan["n_expressing"]), int(r_dan["n_cells"]), float(r_dan["pct_expressing"]), lo, hi, "#7f7f7f"))
+    entries.append(("Zebrafish larval ompb+ OSN (10x)", int(r_dan["n_expressing"]), int(r_dan["n_cells"]), float(r_dan["pct_expressing"]), lo, hi, "#7f7f7f"))
 
     # Panel B: Zebrafish cross-platform heatmap
     zf_genes = ["npy", "npy1r", "npy2r", "npy8ar", "gnaq", "plcb3", "insra", "insrb"]
@@ -159,8 +159,8 @@ def make_fig2():
             vals.append(float(hit.iloc[0]["pct_expressing"]) if not hit.empty else np.nan)
         return vals
 
-    rows_b["Daniocell Drop-seq\n(trpc2b+, n=330)"] = extract_marker(dan_m, dan_m["marker_subset"] == "trpc2b+")
-    rows_b["Daniocell Drop-seq\n(ompb+, n=1,000)"] = extract_marker(dan_m, dan_m["marker_subset"] == "ompb+")
+    rows_b["Daniocell 10x\n(trpc2b+, n=330)"] = extract_marker(dan_m, dan_m["marker_subset"] == "trpc2b+")
+    rows_b["Daniocell 10x\n(ompb+, n=1,000)"] = extract_marker(dan_m, dan_m["marker_subset"] == "ompb+")
     rows_b["Chen 2025 10x\n(trpc2b+, n=1,508)"] = extract_marker(chen_m, (chen_m["condition_subset"] == "ALL (CTR+CAS)") & (chen_m["marker_subset"] == "trpc2b+"))
     rows_b["Chen 2025 10x\n(ompb+, n=3,836)"] = extract_marker(chen_m, (chen_m["condition_subset"] == "ALL (CTR+CAS)") & (chen_m["marker_subset"] == "ompb+"))
 
