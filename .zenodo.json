@@ -1,7 +1,7 @@
 {
-  "title": "Code and Source Data: Evolutionary Partitioning, Postnatal Rewiring, and 3D Epigenetic Silencing of Olfactory NPY-NPY1R Signaling Relative to Conserved Insulin-Receptor Sensing",
+  "title": "Code and Source Data: Cross-Platform Single-Cell Survey of Npy, Npy1r, and Insr Detection Across Mouse and Zebrafish Olfactory Atlases",
   "upload_type": "software",
-  "description": "Analysis scripts, figure generation code, and summary source data tables for cross-species single-cell multi-omic integration of mouse MOE (GSE239876, GSE239969), adult mouse WOM (GSE151346), mouse VNO (GSE190330), and zebrafish olfactory scRNA-seq (GSE283486, GSE223922, GSE103692).",
+  "description": "Analysis scripts, figure generation code, and compiled source data tables for a cross-platform single-cell RNA-seq survey of Npy, Npy1r, Plcb2/plcb3, Gnaq/gnaq, and Insr/insra/insrb across mouse MOE (GSE239876, GSE239969), adult mouse WOM (GSE151346), mouse VNO (GSE190330), and zebrafish olfactory datasets (GSE223922, GSE283486, GSE103692).",
   "creators": [
     {
       "name": "Kaniganti, Tarun",
@@ -15,9 +15,7 @@
     "NPY1R",
     "insulin receptor",
     "single-cell RNA-seq",
-    "METATAC",
-    "LiMCA",
-    "3D genome",
+    "platform sensitivity",
     "zebrafish",
     "mouse"
   ],
@@ -59,5 +57,6 @@
       "relation": "references",
       "resource_type": "dataset"
     }
-  ]
+  ],
+  "version": "v2.0.0"
 }

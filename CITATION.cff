@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this code or summary data, please cite the associated manuscript and this Zenodo archive."
-title: "Evolutionary Partitioning, Postnatal Rewiring, and 3D Epigenetic Silencing of Olfactory NPY-NPY1R Signaling Relative to Conserved Insulin-Receptor Sensing"
+title: "Code and Source Data: Cross-Platform Single-Cell Survey of Npy, Npy1r, and Insr Detection Across Mouse and Zebrafish Olfactory Atlases"
 type: software
 authors:
   - family-names: "Kaniganti"
     given-names: "Tarun"
     affiliation: "Columbia University Irving Medical Center"
     orcid: "https://orcid.org/0009-0008-7617-1662"
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/tkaniganti/olfaction-npy-insr-multiomics"
