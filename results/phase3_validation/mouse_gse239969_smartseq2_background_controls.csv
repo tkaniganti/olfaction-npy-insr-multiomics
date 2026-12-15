@@ -1,23 +1,20 @@
-role,gene,n_cells,n_gt0,pct_gt0,wilson_95_lo,wilson_95_hi,n_ge1_fpkm,pct_ge1_fpkm,n_ge5_fpkm,pct_ge5_fpkm,max_fpkm
-positive_control,Omp,140,140,100.0,97.33,100.0,140,100.0,140,100.0,17510.54
-positive_control,Gnal,140,140,100.0,97.33,100.0,140,100.0,139,99.29,1901.69
-target,Npy1r,140,5,3.57,1.53,8.09,4,2.86,2,1.43,11.11
-target,Npy,140,7,5.0,2.44,9.96,7,5.0,6,4.29,310.71
-target,Plcb2,140,6,4.29,1.98,9.03,5,3.57,2,1.43,219.5
-target,Insr,140,42,30.0,23.03,38.04,31,22.14,18,12.86,64.0
-target,Trpc2,140,10,7.14,3.93,12.65,9,6.43,8,5.71,228.78
-negative_control,Npy5r,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
-negative_control,Hcrtr1,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
-negative_control,Cckbr,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
-negative_control,Ins1,140,1,0.71,0.13,3.93,1,0.71,0,0.0,1.0
-negative_control,Ins2,140,1,0.71,0.13,3.93,1,0.71,0,0.0,1.81
-negative_control,Alb,140,1,0.71,0.13,3.93,0,0.0,0,0.0,0.71
-negative_control,Hbb-bs,140,71,50.71,42.53,58.87,71,50.71,68,48.57,84878.72
-negative_control,Myod1,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
-negative_control,Myh11,140,12,8.57,4.97,14.38,7,5.0,4,2.86,29.15
-negative_control,Acta2,140,42,30.0,23.03,38.04,40,28.57,34,24.29,2655.38
-negative_control,Cd19,140,1,0.71,0.13,3.93,1,0.71,0,0.0,1.56
-negative_control,Cd3e,140,1,0.71,0.13,3.93,1,0.71,0,0.0,3.21
-negative_control,Pecam1,140,14,10.0,6.05,16.09,12,8.57,11,7.86,50.21
-negative_control,Sftpc,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
-negative_control,Afp,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
+control_class,class_reason,gene,n_cells,n_gt0,pct_gt0,wilson_95_lo,wilson_95_hi,n_ge1_fpkm,pct_ge1_fpkm,n_ge5_fpkm,pct_ge5_fpkm,max_fpkm
+positive_control,canonical mature OSN marker,Omp,140,140,100.0,97.33,100.0,140,100.0,140,100.0,17510.54
+positive_control,canonical mature OSN G-protein,Gnal,140,140,100.0,97.33,100.0,140,100.0,139,99.29,1901.69
+target,primary target receptor,Npy1r,140,5,3.57,1.53,8.09,4,2.86,2,1.43,11.11
+target,neuropeptide Y ligand,Npy,140,7,5.0,2.44,9.96,7,5.0,6,4.29,310.71
+target,phospholipase C beta 2,Plcb2,140,6,4.29,1.98,9.03,5,3.57,2,1.43,219.5
+target,insulin receptor,Insr,140,42,30.0,23.03,38.04,31,22.14,18,12.86,64.0
+target,microvillous/OSN TRP channel,Trpc2,140,10,7.14,3.93,12.65,9,6.43,8,5.71,228.78
+distant_tissue,pancreatic beta-cell insulin 1,Ins1,140,1,0.71,0.13,3.93,1,0.71,0,0.0,1.0
+distant_tissue,pancreatic beta-cell insulin 2,Ins2,140,1,0.71,0.13,3.93,1,0.71,0,0.0,1.81
+distant_tissue,hepatocyte albumin,Alb,140,1,0.71,0.13,3.93,0,0.0,0,0.0,0.71
+distant_tissue,fetal liver alpha-fetoprotein,Afp,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
+distant_tissue,skeletal muscle myogenic TF,Myod1,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
+distant_tissue,lung alveolar type II surfactant,Sftpc,140,0,0.0,0.0,2.67,0,0.0,0,0.0,0.0
+distant_tissue,B-lymphocyte lineage marker,Cd19,140,1,0.71,0.13,3.93,1,0.71,0,0.0,1.56
+distant_tissue,T-lymphocyte lineage marker,Cd3e,140,1,0.71,0.13,3.93,1,0.71,0,0.0,3.21
+local_tissue,vascular smooth muscle myosin in lamina propria,Myh11,140,12,8.57,4.97,14.38,7,5.0,4,2.86,29.15
+local_tissue,vascular endothelial marker in lamina propria,Pecam1,140,14,10.0,6.05,16.09,12,8.57,11,7.86,50.21
+local_tissue,vascular smooth muscle actin in lamina propria,Acta2,140,42,30.0,23.03,38.04,40,28.57,34,24.29,2655.38
+local_tissue,erythroid beta-globin ambient/blood contamination,Hbb-bs,140,71,50.71,42.53,58.87,71,50.71,68,48.57,84878.72

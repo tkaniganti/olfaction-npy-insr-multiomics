@@ -3,8 +3,7 @@ number,rule,context
 0008,orcid,ence: tk3126@cumc.columbia.edu | ORCID: 0009-0008-7617-1662 Abstract Neuropeptide Y (NPY) and 
 7617,orcid, tk3126@cumc.columbia.edu | ORCID: 0009-0008-7617-1662 Abstract Neuropeptide Y (NPY) and insul
 1662,orcid,26@cumc.columbia.edu | ORCID: 0009-0008-7617-1662 Abstract Neuropeptide Y (NPY) and insulin bo
-0,"user: the >0 detection threshold, a definition", detection under a uniform count threshold (>0 counts or FPKM) across seven public olfactor
-0,"user: the >0 detection threshold, a definition",anels show that both values fall within the >0 technical background floor of full-length li
+0,"user: the >0 detection threshold, a definition"," Gnaq/gnaq, and Insr/insra/insrb detection (>0 counts or FPKM) across seven public mouse an"
 2021,citation_year,"didate downstream pathway (Kaniganti et al., 2021). In amphibians, terminal-nerve-derived NPY "
 2006,citation_year,"esponses in hungry axolotls (Mousley et al., 2006). In rodents, NPY has been linked to both ba"
 2001,citation_year," Y1R after epithelial injury (Hansel et al., 2001; Jia and Hegg, 2010) and acute EOG enhanceme"
@@ -46,9 +45,8 @@ number,rule,context
 2018,citation_year,"+ OSNs profiled by Fluidigm C1 (Dang et al., 2018; GSE103692, n = 47 single cells and 3 bulk s"
 2024,citation_year,"ngth Smart-seq2 RNA profiles from Wu et al. (2024) (GSE239969 LiMCA RNA, n = 411 cells across "
 2025,citation_year," and 44.4% of tast.20 cells. In Chen et al. (2025) adult zebrafish OE, npy was detected in 6 o"
-0,"user: the >0 detection threshold, a definition",nnot be separated from technical noise at a >0 threshold. In zebrafish Fluidigm C1 larval O
 95,user: confidence level of the intervals,"1r was detected in 3/47 single cells (6.38%, 95% CI 2.19-17.16%, maximum 11 reads, mean 5.67"
-0,"user: the >0 detection threshold, a definition", other non-OSN transcripts were detected at >0 reads across 2.13% to 17.02% of cells (myod1
+0,"user: the >0 detection threshold, a definition","ve-control genes in GSE103692, detection at >0 reads ranged from 0.00% to 17.02% (ins 0/47,"
 0,"user: the >0 detection threshold, a definition","a1a 31.91%, krt4 42.55%). Applying the same >0 criterion to mouse Smart-seq2 RNA profiles ("
 95,user: confidence level of the intervals,"239969) yielded Npy1r in 5/140 mOSNs (3.57%, 95% CI 1.53-8.09%, maximum 11.11 FPKM; 4/140 at"
 95,user: confidence level of the intervals,"and 2/140 at >=5 FPKM) and 2/25 INPs (8.00%, 95% CI 2.22-24.97%), as well as 9.23% of Bowman"
@@ -76,11 +74,11 @@ number,rule,context
 2025,citation_year,"itive analysis); (6) GSE283486 (Chen et al., 2025; adult zebrafish OE 10x Chromium; 13,970 raw"
 7,user: enumeration of the seven datasets in Methods,"CTR and alarm-substance CAS libraries); and (7) GSE103692 (Dang et al., 2018; Fluidigm C1; "
 2018,citation_year," libraries); and (7) GSE103692 (Dang et al., 2018; Fluidigm C1; 47 single-cell larval OMP+ OSN"
-0,"user: the >0 detection threshold, a definition",luding known-zero controls) were audited at >0 and higher read/FPKM thresholds in GSE103692
+0,"user: the >0 detection threshold, a definition",non-neuronal tissue markers were audited at >0 and higher read/FPKM thresholds in GSE103692
 0,"user: the >0 detection threshold, a definition", (n_expressing / n_cells) using the uniform >0 expression threshold. Binomial 95% confidenc
 95,user: confidence level of the intervals,he uniform >0 expression threshold. Binomial 95% confidence intervals were computed using th
 10.5281,doi,anently archived at Zenodo under concept DOI 10.5281/zenodo.25068726 (which resolves to the lates
-10.5281,doi,he latest release; v1.0.0 is archived at DOI 10.5281/zenodo.25068727). Funding and Competing Inte
+10.5281,doi,he latest release; v2.0.0 is archived at DOI 10.5281/zenodo.25253447). Funding and Competing Inte
 1,figure_table_ref,"ty for the content of the publication. Table 1 Cross-platform summary of Npy/npy, Npy1r/npy"
 0,"user: the >0 detection threshold, a definition"," Gnaq/gnaq, and Insr/insra/insrb detection (>0 counts or FPKM) across mouse and zebrafish o"
 2024,citation_year,"b3 Gnaq / gnaq Insr / insra, insrb Wu et al. 2024 (GSE239876) Mouse MOE, 10x mOSN (26,009) 0.2"

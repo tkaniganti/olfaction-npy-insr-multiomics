@@ -1,5 +1,5 @@
 {
- "_comment": "Complete Gate 1 claims file for manuscript v5 against 33-CSV workbook v2.0.0.",
+ "_comment": "Complete Gate 1 claims file for manuscript v6 against clean 24-CSV workbook v2.0.1.",
  "scope": {
   "stop_at": "\\bReferences (?=[A-Z][A-Za-z]+ [A-Z]{1,3},)"
  },
@@ -343,7 +343,6 @@
    "id": "abs_moe_mosn_npy1r",
    "text": "0.11",
    "anchors": [
-    "0.11% in main olfactory",
     "only 0.11% of mOSNs"
    ],
    "value": {
@@ -358,26 +357,9 @@
    }
   },
   {
-   "id": "abs_wom_mosn_npy1r",
-   "text": "0.0",
-   "anchors": [
-    "0.0% in adult whole olfactory mucosa"
-   ],
-   "value": {
-    "cell": [
-     "GSE151346_adult_WOM_pct_expressing",
-     {
-      "cell_type": "mOSN"
-     },
-     "Npy1r"
-    ]
-   }
-  },
-  {
    "id": "abs_vno_ap_npy1r",
    "text": "0.3",
    "anchors": [
-    "0.3% to 0.2% in vomeronasal",
     "0.3% of apical mVSNs"
    ],
    "value": {
@@ -394,7 +376,6 @@
    "id": "abs_vno_ba_npy1r",
    "text": "0.2",
    "anchors": [
-    "0.3% to 0.2% in vomeronasal",
     "0.2% of basal mVSNs"
    ],
    "value": {
@@ -430,7 +411,7 @@
    "id": "vno_vsmc_npy1r",
    "text": "2.9",
    "anchors": [
-    "only 2.9% in adult vomeronasal",
+    "2.3% to 2.9% in adult",
     "only 2.9% of VSMC_Pericytes",
     "2.9% in GSE190330"
    ],
@@ -448,7 +429,7 @@
    "id": "wom_sm_npy1r",
    "text": "2.3",
    "anchors": [
-    "2.3% in adult Drop-seq",
+    "only 2.3% to 2.9%",
     "Npy1r in 2.3% of smooth muscle",
     "2.3% in GSE151346"
    ],
@@ -466,7 +447,7 @@
    "id": "ss2_mosn_npy1r",
    "text": "3.57",
    "anchors": [
-    "detected at 3.57% (5/140)",
+    "both species: 3.57% (5/140)",
     "mOSNs (3.57%, 95% CI",
     "mOSNs (3.57%, 5/140"
    ],
@@ -487,7 +468,8 @@
    "anchors": [
     "and 6.38% (3/47)",
     "single cells (6.38%, 95% CI",
-    "OSNs (6.38%, 3/47"
+    "OSNs (6.38%, 3/47",
+    "placing npy1r (6.38%)"
    ],
    "value": {
     "cell": [
@@ -2932,7 +2914,8 @@
     "Npy1r in 5/140 mOSNs",
     "mOSNs (5/140)",
     "(3.57%, 5/140 by",
-    "3.57% (5/140) in mouse"
+    "3.57% (5/140) in mouse",
+    "so Npy1r (5/140)"
    ],
    "value": {
     "cell": [
@@ -2959,10 +2942,11 @@
     "3.57% (5/140) in mouse",
     "4/140 at >=1 FPKM",
     "2/140 at >=5 FPKM",
-    "strictly absent (0/140",
-    "0.71% (1/140 each",
     "n = 47 vs. 140",
-    "mOSNs (n = 140)"
+    "mOSNs (n = 140)",
+    "(0/140 for Afp",
+    "1/140 each for Ins1",
+    "so Npy1r (5/140)"
    ],
    "value": {
     "cell": [
@@ -3352,7 +3336,8 @@
    "id": "disc_range_lo",
    "text": "0.0",
    "anchors": [
-    "VSNs (0.0% to 0.3%)"
+    "VSNs (0.0% to 0.3%)",
+    "sensory neurons (0.0% to 0.3%)"
    ],
    "value": {
     "min": {
@@ -3402,7 +3387,8 @@
    "id": "disc_range_hi",
    "text": "0.3",
    "anchors": [
-    "VSNs (0.0% to 0.3%)"
+    "VSNs (0.0% to 0.3%)",
+    "sensory neurons (0.0% to 0.3%)"
    ],
    "value": {
     "max": {
@@ -4123,7 +4109,7 @@
    "id": "c1_bulk_npy1r_k",
    "text": "0",
    "anchors": [
-    "OSNs (0/3 in companion bulk",
+    "OSNs (0/3 in bulk",
     "samples were 0/3 (0.00%)",
     "Fluidigm C1; 0/3 in bulk"
    ],
@@ -4141,7 +4127,7 @@
    "id": "c1_bulk_npy1r_n",
    "text": "3",
    "anchors": [
-    "OSNs (0/3 in companion bulk",
+    "OSNs (0/3 in bulk",
     "samples were 0/3 (0.00%)",
     "Fluidigm C1; 0/3 in bulk"
    ],
@@ -4175,14 +4161,15 @@
    "id": "abs_mouse_bg_lo",
    "text": "0.00",
    "anchors": [
-    "(0.00% to 8.57% for non-OSN"
+    "distant-tissue floor (0.00% to 0.71%)",
+    "detected at 0.00% to 0.71%"
    ],
    "value": {
     "min": {
      "column": [
       "mouse_gse239969_smartseq2_background_controls",
       {
-       "role": "negative_control"
+       "control_class": "distant_tissue"
       },
       "pct_gt0"
      ]
@@ -4191,32 +4178,36 @@
   },
   {
    "id": "abs_mouse_bg_hi",
-   "text": "8.57",
+   "text": "0.71",
    "anchors": [
-    "(0.00% to 8.57% for non-OSN"
+    "distant-tissue floor (0.00% to 0.71%)",
+    "detected at 0.00% to 0.71%"
    ],
    "value": {
-    "cell": [
-     "mouse_gse239969_smartseq2_background_controls",
-     {
-      "gene": "Myh11"
-     },
-     "pct_gt0"
-    ]
+    "max": {
+     "column": [
+      "mouse_gse239969_smartseq2_background_controls",
+      {
+       "control_class": "distant_tissue"
+      },
+      "pct_gt0"
+     ]
+    }
    }
   },
   {
    "id": "abs_zf_bg_lo",
    "text": "0.00",
    "anchors": [
-    "and 0.00% to 17.02% in zebrafish"
+    "background floor (0.00% to 17.02%)",
+    "ranged from 0.00% to 17.02%"
    ],
    "value": {
     "min": {
      "column": [
       "zebrafish_gse103692_background_controls",
       {
-       "role": "negative_control"
+       "control_class": "distant_tissue"
       },
       "pct_gt0"
      ]
@@ -4227,16 +4218,19 @@
    "id": "abs_zf_bg_hi",
    "text": "17.02",
    "anchors": [
-    "and 0.00% to 17.02% in zebrafish"
+    "background floor (0.00% to 17.02%)",
+    "ranged from 0.00% to 17.02%"
    ],
    "value": {
-    "cell": [
-     "zebrafish_gse103692_background_controls",
-     {
-      "gene": "rho"
-     },
-     "pct_gt0"
-    ]
+    "max": {
+     "column": [
+      "zebrafish_gse103692_background_controls",
+      {
+       "control_class": "distant_tissue"
+      },
+      "pct_gt0"
+     ]
+    }
    }
   },
   {
@@ -4366,37 +4360,6 @@
    }
   },
   {
-   "id": "c1_bg_zero_pct",
-   "text": "0.00",
-   "anchors": [
-    "remained at 0.00% (ins"
-   ],
-   "value": {
-    "max": {
-     "list": [
-      {
-       "cell": [
-        "zebrafish_gse103692_background_controls",
-        {
-         "gene": "ins"
-        },
-        "pct_gt0"
-       ]
-      },
-      {
-       "cell": [
-        "zebrafish_gse103692_background_controls",
-        {
-         "gene": "hbaa1"
-        },
-        "pct_gt0"
-       ]
-      }
-     ]
-    }
-   }
-  },
-  {
    "id": "c1_bg_ins_k",
    "text": "0",
    "anchors": [
@@ -4425,38 +4388,6 @@
       "gene": "hbaa1"
      },
      "n_gt0"
-    ]
-   }
-  },
-  {
-   "id": "c1_bg_rng_lo",
-   "text": "2.13",
-   "anchors": [
-    "across 2.13% to 17.02%"
-   ],
-   "value": {
-    "cell": [
-     "zebrafish_gse103692_background_controls",
-     {
-      "gene": "myod1"
-     },
-     "pct_gt0"
-    ]
-   }
-  },
-  {
-   "id": "c1_bg_rng_hi",
-   "text": "17.02",
-   "anchors": [
-    "across 2.13% to 17.02%"
-   ],
-   "value": {
-    "cell": [
-     "zebrafish_gse103692_background_controls",
-     {
-      "gene": "rho"
-     },
-     "pct_gt0"
     ]
    }
   },
@@ -4653,153 +4584,6 @@
    "literal": "FPKM threshold (>=5 FPKM) in mouse_gse239969_smartseq2_background_controls"
   },
   {
-   "id": "ss2_bg_zero_k",
-   "text": "0",
-   "anchors": [
-    "strictly absent (0/140"
-   ],
-   "value": {
-    "max": {
-     "list": [
-      {
-       "cell": [
-        "mouse_gse239969_smartseq2_background_controls",
-        {
-         "gene": "Npy5r"
-        },
-        "n_gt0"
-       ]
-      },
-      {
-       "cell": [
-        "mouse_gse239969_smartseq2_background_controls",
-        {
-         "gene": "Hcrtr1"
-        },
-        "n_gt0"
-       ]
-      },
-      {
-       "cell": [
-        "mouse_gse239969_smartseq2_background_controls",
-        {
-         "gene": "Cckbr"
-        },
-        "n_gt0"
-       ]
-      },
-      {
-       "cell": [
-        "mouse_gse239969_smartseq2_background_controls",
-        {
-         "gene": "Myod1"
-        },
-        "n_gt0"
-       ]
-      },
-      {
-       "cell": [
-        "mouse_gse239969_smartseq2_background_controls",
-        {
-         "gene": "Sftpc"
-        },
-        "n_gt0"
-       ]
-      },
-      {
-       "cell": [
-        "mouse_gse239969_smartseq2_background_controls",
-        {
-         "gene": "Afp"
-        },
-        "n_gt0"
-       ]
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "ss2_bg_zero_pct",
-   "text": "0.00",
-   "anchors": [
-    "0/140, 0.00%: Npy5r"
-   ],
-   "value": {
-    "cell": [
-     "mouse_gse239969_smartseq2_background_controls",
-     {
-      "gene": "Npy5r"
-     },
-     "pct_gt0"
-    ]
-   }
-  },
-  {
-   "id": "ss2_bg_one_pct",
-   "text": "0.71",
-   "anchors": [
-    "appeared at 0.71% (1/140"
-   ],
-   "value": {
-    "cell": [
-     "mouse_gse239969_smartseq2_background_controls",
-     {
-      "gene": "Ins1"
-     },
-     "pct_gt0"
-    ]
-   }
-  },
-  {
-   "id": "ss2_bg_one_k",
-   "text": "1",
-   "anchors": [
-    "0.71% (1/140 each"
-   ],
-   "value": {
-    "cell": [
-     "mouse_gse239969_smartseq2_background_controls",
-     {
-      "gene": "Ins1"
-     },
-     "n_gt0"
-    ]
-   }
-  },
-  {
-   "id": "ss2_bg_rng_lo",
-   "text": "8.57",
-   "anchors": [
-    "appeared at 8.57% to 50.71%"
-   ],
-   "value": {
-    "cell": [
-     "mouse_gse239969_smartseq2_background_controls",
-     {
-      "gene": "Myh11"
-     },
-     "pct_gt0"
-    ]
-   }
-  },
-  {
-   "id": "ss2_bg_rng_hi",
-   "text": "50.71",
-   "anchors": [
-    "appeared at 8.57% to 50.71%"
-   ],
-   "value": {
-    "cell": [
-     "mouse_gse239969_smartseq2_background_controls",
-     {
-      "gene": "Hbb-bs"
-     },
-     "pct_gt0"
-    ]
-   }
-  },
-  {
    "id": "ss2_bg_myh11",
    "text": "8.57",
    "anchors": [
@@ -4860,6 +4644,275 @@
       "gene": "Hbb-bs"
      },
      "pct_gt0"
+    ]
+   }
+  },
+  {
+   "id": "ss2_dist_zero_k",
+   "text": "0",
+   "anchors": [
+    "(0/140 for Afp"
+   ],
+   "value": {
+    "min": {
+     "column": [
+      "mouse_gse239969_smartseq2_background_controls",
+      {
+       "control_class": "distant_tissue"
+      },
+      "n_gt0"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ss2_dist_one_k",
+   "text": "1",
+   "anchors": [
+    "1/140 each for Ins1"
+   ],
+   "value": {
+    "max": {
+     "column": [
+      "mouse_gse239969_smartseq2_background_controls",
+      {
+       "control_class": "distant_tissue"
+      },
+      "n_gt0"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ov_acta2_k",
+   "text": "5",
+   "anchors": [
+    "all 5/5 Npy1r-positive",
+    "cells (5/5 vs. 37/135"
+   ],
+   "nth": 1,
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Acta2"
+     },
+     "npy1r_pos_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_acta2_n",
+   "text": "5",
+   "anchors": [
+    "all 5/5 Npy1r-positive",
+    "cells (5/5 vs. 37/135"
+   ],
+   "nth": 2,
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "mOSN"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ov_acta2_pct_pos",
+   "text": "100.0",
+   "anchors": [
+    "Acta2 (100.0% vs. 27.41%",
+    "Acta2 (100.0% vs. 37/135"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Acta2"
+     },
+     "pct_marker_in_npy1r_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_acta2_neg_k",
+   "text": "37",
+   "anchors": [
+    "vs. 37/135"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Acta2"
+     },
+     "npy1r_neg_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_acta2_neg_n",
+   "text": "135",
+   "anchors": [
+    "vs. 37/135",
+    "vs. 66/135"
+   ],
+   "value": {
+    "add": [
+     {
+      "cell": [
+       "mouse_gse239969_npy1r_vascular_overlap",
+       {
+        "marker": "Acta2"
+       },
+       "npy1r_neg_marker_pos"
+      ]
+     },
+     {
+      "cell": [
+       "mouse_gse239969_npy1r_vascular_overlap",
+       {
+        "marker": "Acta2"
+       },
+       "npy1r_neg_marker_neg"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ov_acta2_pct_neg",
+   "text": "27.41",
+   "anchors": [
+    "vs. 27.41% in Npy1r-negative",
+    "or 27.41% of Npy1r-negative"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Acta2"
+     },
+     "pct_marker_in_npy1r_neg"
+    ]
+   }
+  },
+  {
+   "id": "ov_acta2_p",
+   "text": "0.0020",
+   "anchors": [
+    "exact p = 0.0020",
+    "37/135, p = 0.0020"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Acta2"
+     },
+     "fisher_p"
+    ]
+   }
+  },
+  {
+   "id": "ov_hbb_k",
+   "text": "5",
+   "anchors": [
+    "Hbb-bs (5/5, 100.0%"
+   ],
+   "nth": 1,
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Hbb-bs"
+     },
+     "npy1r_pos_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_hbb_n",
+   "text": "5",
+   "anchors": [
+    "Hbb-bs (5/5, 100.0%"
+   ],
+   "nth": 2,
+   "value": {
+    "cell": [
+     "phase1_limca_lineage_summary",
+     {
+      "gene": "Npy1r",
+      "group": "mOSN"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "ov_hbb_pct_pos",
+   "text": "100.0",
+   "anchors": [
+    "Hbb-bs (5/5, 100.0%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Hbb-bs"
+     },
+     "pct_marker_in_npy1r_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_hbb_neg_k",
+   "text": "66",
+   "anchors": [
+    "vs. 66/135"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Hbb-bs"
+     },
+     "npy1r_neg_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_hbb_pct_neg",
+   "text": "48.89",
+   "anchors": [
+    "or 48.89%; p = 0.058"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Hbb-bs"
+     },
+     "pct_marker_in_npy1r_neg"
+    ]
+   }
+  },
+  {
+   "id": "ov_hbb_p",
+   "text": "0.058",
+   "anchors": [
+    "48.89%; p = 0.058"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_npy1r_vascular_overlap",
+     {
+      "marker": "Hbb-bs"
+     },
+     "fisher_p"
     ]
    }
   }

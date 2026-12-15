@@ -143,11 +143,17 @@ def lookup_doi(net, doi):
             if parts[0] and parts[0][0]:
                 year = int(parts[0][0]) if year is None else min(year, int(parts[0][0]))
         title = clean_title((m.get("title") or [""])[0])
-        notices = [f"{u.get('type', 'update')} ({u.get('DOI', '')})" for u in m.get("updated-by", [])]
+        # A publisher's "new_version" entry that names the record's own DOI is the same work registered
+        # again (a version of record replacing a proof), so there is no separate notice to read. Every
+        # other entry, a new_version under another DOI included, still stops the gate.
+        ups = m.get("updated-by", [])
+        same = [u for u in ups if (u.get("type") or "").lower() == "new_version"
+                and (u.get("DOI") or "").lower() == doi.lower()]
+        notices = [f"{u.get('type', 'update')} ({u.get('DOI', '')})" for u in ups if u not in same]
         if re.match(r"(?i)\s*(retracted|withdrawn|removed)\b", title):
             notices.append("title marks the paper as retracted, withdrawn or removed")
         authors = m.get("author") or []
-        return dict(state="crossref", title=title, year=year, notices=notices,
+        return dict(state="crossref", title=title, year=year, notices=notices, self_version=bool(same),
                     family=(authors[0].get("family") or authors[0].get("name") or "") if authors else "")
     if status not in (404,):
         return dict(state="unverified", detail=f"Crossref answered HTTP {status}")
@@ -206,6 +212,8 @@ def judge_reference(entry, rec):
         return "FAIL", "DOI resolves to another work: " + "; ".join(problems)
     if rec.get("notices"):
         return "FAIL", "registry lists a notice, read it before citing: " + "; ".join(rec["notices"])
+    if rec.get("self_version"):
+        note = (note + "; " if note else "") + "publisher registered a new version under this same DOI (no separate notice)"
     return "PASS", note
 
 
@@ -538,6 +546,19 @@ def offline_control():
     want("capture platforms named there: none" in g2, "zero case: a record naming no platform was not reported as none", f)
     want("declared organism" in g2 and "links no publication" in g2, "organism or missing citation was not caught", f)
     want("no such series" in by("GEO", "GSE100003")[0]["detail"], "a missing series was not caught", f)
+    # publisher notices: a new_version under the record's own DOI passes; any other notice still fails
+    one = lambda extra: lookup_doi(FakeNet({"works/10.1000/v": cr("Coordination of receptor choice", "Dang", 2018,
+                                                                  {"updated-by": extra})}), "10.1000/v")
+    ent = dict(text="Dang P, Fisher SA. 2018. Coordination of receptor choice. PLoS Genet.", years=[2018], doi="10.1000/v")
+    try:
+        a = judge_reference(ent, one([{"type": "new_version", "DOI": "10.1000/V"}]))
+        b = judge_reference(ent, one([{"type": "new_version", "DOI": "10.1000/other"}]))
+        c = judge_reference(ent, one([{"type": "new_version", "DOI": "10.1000/v"}, {"type": "correction", "DOI": "10.1000/c"}]))
+        want(a[0] == "PASS", "a new_version entry under the record's own DOI was not accepted", f)
+        want(b[0] == "FAIL", "a new_version entry under another DOI was accepted", f)
+        want(c[0] == "FAIL" and "correction" in c[1], "a correction beside a self new_version was not caught", f)
+    except Exception as exc:
+        f.append(f"notice control could not run: {exc!r}")
     # by-hand allowances: accepted only where GEO is silent or links another version, never against GEO
     silent = dict(state="found", capture={}, organisms=["Danio rerio"], pmids=["9"])
     hand = {"capture": ["10x"], "capture_checked_by_hand": "paper Methods", "organism": "Danio rerio",

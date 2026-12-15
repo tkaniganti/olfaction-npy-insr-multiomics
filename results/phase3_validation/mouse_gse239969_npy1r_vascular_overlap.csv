@@ -1,0 +1,5 @@
+marker,npy1r_pos_marker_pos,npy1r_pos_marker_neg,npy1r_neg_marker_pos,npy1r_neg_marker_neg,pct_marker_in_npy1r_pos,pct_marker_in_npy1r_neg,odds_ratio,fisher_p
+Acta2,5,0,37,98,100.0,27.41,inf,0.00204
+Myh11,1,4,11,124,20.0,8.15,2.818,0.3655
+Pecam1,1,4,13,122,20.0,9.63,2.346,0.41429
+Hbb-bs,5,0,66,69,100.0,48.89,inf,0.05818

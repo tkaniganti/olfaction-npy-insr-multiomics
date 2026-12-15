@@ -42,6 +42,7 @@ if mtx_path is not None:
     mtx_path = dest
     print(f"Confirmed local MTX: {mtx_path} ({mtx_path.stat().st_size / 1e9:.2f} GB)")
 else:
+    raise FileNotFoundError("Daniocell metadata file not found in expected directory.")
 
 # 2. List & download small companion files from GSE223922/suppl/
 print(f"\n=== CHECKING COMPANION FILES IN {BASE_URL} ===")

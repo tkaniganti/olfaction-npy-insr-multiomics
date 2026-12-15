@@ -114,3 +114,5 @@ without any network. Exit codes are as for Gate 1.
 
 Requests are paced at two per second and identified by `--mailto`, as Crossref and NCBI ask.
 `--cache` keeps answers between runs; delete the folder to force fresh lookups.
+
+A publisher `new_version` entry that names the reference's own DOI is reported as a note, not a failure: it is the same record registered again. Any other notice (correction, concern, retraction, or a new version under another DOI) still fails until it is read.
