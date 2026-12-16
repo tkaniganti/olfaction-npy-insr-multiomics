@@ -7,7 +7,7 @@ Tarun Kaniganti (2026) - Columbia University Irving Medical Center (ORCID: 0009-
 
 ## Overview
 
-This repository contains the Python analysis pipeline, figure-generation scripts, compiled summary source data (`results/Supplementary_Data_Tables.xlsx`, 24 CSV tables), and Gate 1/Gate 2 verification harnesses (`gates/`) for a cross-platform single-cell RNA-seq survey of *Npy*, *Npy1r*, *Plcb2*/*plcb3*, *Gnaq*/*gnaq*, and *Insr*/*insra*/*insrb* across **142,234** olfactory cells from seven public mouse and zebrafish datasets profiled by Drop-seq, 10x Chromium, Smart-seq2, and Fluidigm C1.
+This repository contains the Python analysis pipeline, figure-generation scripts, compiled summary source data (`results/Supplementary_Data_Tables.xlsx`, 27 CSV tables), and Gate 1/Gate 2 verification harnesses (`gates/`) for a cross-platform single-cell RNA-seq survey of *Npy*, *Npy1r*, *Plcb2*/*plcb3*, *Gnaq*/*gnaq*, and *Insr*/*insra*/*insrb* across **142,234** olfactory cells from seven public mouse and zebrafish datasets profiled by Drop-seq, 10x Chromium, Smart-seq2, and Fluidigm C1.
 
 ## Public Datasets Analyzed
 
@@ -51,8 +51,8 @@ pip install -r requirements.txt
    - `scripts/15_gate2_gate3_background_audit.py`, `scripts/16_fix_fpkm_and_sync.py`, `scripts/17_align_ss2_background_to_140.py`: Daniocell `tast` platform/stage audit, matched non-OSN negative-control panels in `GSE103692` (n = 47) and `GSE239969` mOSNs (n = 140), and raw vs. post-QC cell counts.
 5. **Figures, Source Data & Verification Gates:**
    - `scripts/14_generate_v2_figures.py`: Generates 300 DPI publication PDFs/PNGs for Figures 1-2 from saved summary CSVs.
-   - `scripts/11_compile_supplementary_excel.py`: Compiles all 24 summary CSVs into `results/Supplementary_Data_Tables.xlsx`.
-   - `gates/`: Automated Gate 1 (number-to-workbook verification) and Gate 2 (DOI/GEO resolution) scripts, configuration files (`claims_v6.json`, `datasets_expected_v5.json`), and run reports (`gates/out/`).
+   - `scripts/11_compile_supplementary_excel.py`: Compiles all 27 summary CSVs into `results/Supplementary_Data_Tables.xlsx`.
+   - `gates/`: Automated Gate 1 (number-to-workbook verification) and Gate 2 (DOI/GEO resolution) scripts, configuration files (`claims_v7.json`, `datasets_expected_v5.json`), and run reports (`gates/out/`).
 
 *(Exploratory v1.0.0 scripts `05_phase2b_metatac_audit.py`, `06_phase2c_limca_3d.py`, and `09_generate_pub_figures.py` are retained in `scripts/` for version history and are not part of the v2.0.0 manuscript.)*
 

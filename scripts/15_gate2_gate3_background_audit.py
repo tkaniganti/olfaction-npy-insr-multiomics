@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Consolidated Gate 2/3 repair & background-control audit (replaces scripts 15-17):
-  1. Daniocell (GSE223922) tast platform/stage audit (4,131/4,131 10X).
-  2. Full-length background controls with explicit `control_class` and `class_reason`
-     in GSE103692 (Fluidigm C1, n=47) and GSE239969 (Smart-seq2 mOSNs, n=140).
-  3. Per-cell vascular/erythroid overlap test for the 5 Npy1r+ mOSNs in GSE239969.
-  4. Raw vs. post-QC cell counts (GSE190330, GSE283486).
-  5. Fix syntax error in 10a_prep_daniocell.py, verify all scripts parse, remove
-     leftover v1.0.0 result folders/dotplots, and recompile Supplementary_Data_Tables.xlsx.
+v2.0.2 Gate 3 control suite:
+  1. Reclassify rho & opn1lw1 in GSE103692 to local_tissue (Dang et al. 2018
+     dissected larval heads containing the olfactory pits).
+  2. Mouse GSE239969 (n=140 mOSNs): 2x2 Fisher overlap of Npy1r, Plcb2, Npy,
+     and Trpc2 against Acta2/Myh11/Pecam1/Hbb-bs, plus genes-detected-per-cell
+     comparison (Mann-Whitney U) between Npy1r+ and Npy1r- mOSNs.
+  3. Zebrafish GSE103692 (n=47 OMP+ OSNs): 2x2 Fisher overlap of npy1r against
+     acta2, col1a1a, krt4, and rho, plus genes-detected-per-cell comparison.
+  4. Recompile Supplementary_Data_Tables.xlsx and bump .zenodo.json & CITATION.cff to 2.0.2.
 """
 
 import gzip
 import importlib.util
+import json
 import py_compile
 import shutil
 from pathlib import Path
@@ -19,14 +21,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import scanpy as sc
-from scipy.stats import fisher_exact
+from scipy.stats import fisher_exact, mannwhitneyu
 
 ROOT = Path.home() / "olfaction_reanalysis"
 REPO = Path.home() / "Downloads" / "olfaction_npy_insr_repo"
 OUT_P3_WORK = ROOT / "results" / "phase3_validation"
 OUT_P3_REPO = REPO / "results" / "phase3_validation"
-OUT_P3_WORK.mkdir(parents=True, exist_ok=True)
-OUT_P3_REPO.mkdir(parents=True, exist_ok=True)
 
 
 def wilson(k: int, n: int, z: float = 1.959963984540054):
@@ -44,8 +44,8 @@ def save_both(df: pd.DataFrame, fname: str):
     df.to_csv(OUT_P3_REPO / fname, index=False)
 
 
-# 1. GSE103692 Fluidigm C1 background controls with explicit control_class
-def run_gse103692_controls():
+# 1. Zebrafish GSE103692: reclassify rho/opn1lw1 + run overlap & depth test
+def run_zebrafish_audit():
     sc_path = ROOT / "data" / "external_validation" / "zebrafish_gse103692" / "GSE103692_sc_counts.txt.gz"
     with gzip.open(sc_path, "rt") as fh:
         df = pd.read_csv(fh, sep="\t", index_col=0)
@@ -65,11 +65,11 @@ def run_gse103692_controls():
         ("distant_tissue", "hbaa1", "erythroid alpha-globin"),
         ("distant_tissue", "myod1", "skeletal muscle myogenic TF"),
         ("distant_tissue", "fabp10a", "hepatocyte fatty-acid binding protein"),
-        ("distant_tissue", "rho", "retinal rod photoreceptor opsin"),
-        ("distant_tissue", "opn1lw1", "retinal cone photoreceptor opsin"),
+        ("local_tissue", "rho", "retinal rod opsin; co-dissected larval head tissue (Dang 2018 Methods)"),
+        ("local_tissue", "opn1lw1", "retinal cone opsin; co-dissected larval head tissue (Dang 2018 Methods)"),
         ("local_tissue", "krt4", "surface/olfactory epithelial keratin"),
-        ("local_tissue", "acta2", "vascular smooth muscle actin in lamina propria"),
-        ("local_tissue", "col1a1a", "stromal fibroblast collagen in lamina propria"),
+        ("local_tissue", "acta2", "vascular smooth muscle actin in head/lamina propria"),
+        ("local_tissue", "col1a1a", "stromal fibroblast collagen in head/lamina propria"),
     ]
     rows = []
     for cls, g, reason in panel:
@@ -89,13 +89,42 @@ def run_gse103692_controls():
     out = pd.DataFrame(rows)
     save_both(out, "zebrafish_gse103692_background_controls.csv")
     dist = out[out["control_class"] == "distant_tissue"]
-    print(f"=== 1. GSE103692 CONTROLS (n={n}) ===")
-    print(f"distant_tissue pct_gt0 range: {dist['pct_gt0'].min():.2f}% to {dist['pct_gt0'].max():.2f}% "
+    print(f"=== 1. ZEBRAFISH GSE103692 (n={n}) ===")
+    print(f"distant_tissue (5 genes) pct_gt0 range: {dist['pct_gt0'].min():.2f}% to {dist['pct_gt0'].max():.2f}% "
           f"(pooled {int(dist['n_gt0'].sum())}/{int(dist['n_cells'].sum())})")
 
+    # Overlap test for npy1r against local_tissue markers
+    npy1r_pos = df.loc[idx_lower["npy1r"]].astype(float) > 0
+    n_genes_per_cell = (df.astype(float) > 0).sum(axis=0)
+    u_stat, u_p = mannwhitneyu(n_genes_per_cell[npy1r_pos], n_genes_per_cell[~npy1r_pos], alternative="two-sided")
+    print(f"n_genes detected per cell: npy1r+ median={n_genes_per_cell[npy1r_pos].median():.1f} "
+          f"(n={int(npy1r_pos.sum())}) vs npy1r- median={n_genes_per_cell[~npy1r_pos].median():.1f} "
+          f"(n={int((~npy1r_pos).sum())}), Mann-Whitney p={u_p:.5f}")
 
-# 2. Mouse Smart-seq2 (GSE239969, n=140 mOSNs) controls + per-cell vascular overlap test
-def run_mouse_ss2_controls_and_overlap():
+    ov_rows = []
+    for mk in ["acta2", "col1a1a", "krt4", "rho"]:
+        mk_pos = df.loc[idx_lower[mk]].astype(float) > 0
+        a = int((npy1r_pos & mk_pos).sum())
+        b = int((npy1r_pos & ~mk_pos).sum())
+        c = int((~npy1r_pos & mk_pos).sum())
+        d = int((~npy1r_pos & ~mk_pos).sum())
+        or_val, p_val = fisher_exact([[a, b], [c, d]])
+        ov_rows.append({
+            "target": "npy1r", "marker": mk,
+            "target_pos_marker_pos": a, "target_pos_marker_neg": b,
+            "target_neg_marker_pos": c, "target_neg_marker_neg": d,
+            "pct_marker_in_target_pos": round(100.0 * a / (a + b), 2),
+            "pct_marker_in_target_neg": round(100.0 * c / (c + d), 2),
+            "odds_ratio": round(float(or_val), 3) if np.isfinite(or_val) else np.inf,
+            "fisher_p": round(float(p_val), 5),
+        })
+    ov_df = pd.DataFrame(ov_rows)
+    save_both(ov_df, "zebrafish_gse103692_npy1r_local_overlap.csv")
+    print(ov_df.to_string(index=False))
+
+
+# 2. Mouse GSE239969: overlap controls for Plcb2, Npy, Trpc2 + n_genes per cell
+def run_mouse_overlap_controls():
     spec = importlib.util.spec_from_file_location("p02", ROOT / "scripts" / "02_phase1_gene_audit.py")
     p02 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(p02)
@@ -116,138 +145,60 @@ def run_mouse_ss2_controls_and_overlap():
             score_cols.append(f"score_{lin}")
     ad.obs["rough_lineage"] = ad.obs[score_cols].idxmax(axis=1).str.replace("score_", "", regex=False)
     sub = df.loc[(ad.obs["rough_lineage"] == "mOSN").values]
-    n = len(sub)
-    assert n == 140, f"Expected 140 mOSNs, got {n}"
+    assert len(sub) == 140
 
-    # Strictly a priori distant-tissue panel (no post-hoc relabelled audit GPCRs)
-    panel = [
-        ("positive_control", "Omp", "canonical mature OSN marker"),
-        ("positive_control", "Gnal", "canonical mature OSN G-protein"),
-        ("target", "Npy1r", "primary target receptor"),
-        ("target", "Npy", "neuropeptide Y ligand"),
-        ("target", "Plcb2", "phospholipase C beta 2"),
-        ("target", "Insr", "insulin receptor"),
-        ("target", "Trpc2", "microvillous/OSN TRP channel"),
-        ("distant_tissue", "Ins1", "pancreatic beta-cell insulin 1"),
-        ("distant_tissue", "Ins2", "pancreatic beta-cell insulin 2"),
-        ("distant_tissue", "Alb", "hepatocyte albumin"),
-        ("distant_tissue", "Afp", "fetal liver alpha-fetoprotein"),
-        ("distant_tissue", "Myod1", "skeletal muscle myogenic TF"),
-        ("distant_tissue", "Sftpc", "lung alveolar type II surfactant"),
-        ("distant_tissue", "Cd19", "B-lymphocyte lineage marker"),
-        ("distant_tissue", "Cd3e", "T-lymphocyte lineage marker"),
-        ("local_tissue", "Myh11", "vascular smooth muscle myosin in lamina propria"),
-        ("local_tissue", "Pecam1", "vascular endothelial marker in lamina propria"),
-        ("local_tissue", "Acta2", "vascular smooth muscle actin in lamina propria"),
-        ("local_tissue", "Hbb-bs", "erythroid beta-globin ambient/blood contamination"),
-    ]
-    rows = []
-    for cls, g, reason in panel:
-        if g not in sub.columns:
-            continue
-        v = sub[g].astype(float)
-        k0, k1, k5 = int((v > 0).sum()), int((v >= 1.0).sum()), int((v >= 5.0).sum())
-        lo, hi = wilson(k0, n)
-        rows.append({
-            "control_class": cls, "class_reason": reason, "gene": g, "n_cells": n,
-            "n_gt0": k0, "pct_gt0": round(100.0 * k0 / n, 2), "wilson_95_lo": lo, "wilson_95_hi": hi,
-            "n_ge1_fpkm": k1, "pct_ge1_fpkm": round(100.0 * k1 / n, 2),
-            "n_ge5_fpkm": k5, "pct_ge5_fpkm": round(100.0 * k5 / n, 2),
-            "max_fpkm": round(float(v.max()), 2),
+    # Genes detected per cell (depth/quality check)
+    n_genes = (sub.astype(float) > 0).sum(axis=1)
+    print("\n=== 2. MOUSE GSE239969 (n=140 mOSNs) OVERLAP CONTROLS & DEPTH ===")
+    depth_rows = []
+    for tg in ["Npy1r", "Plcb2", "Npy", "Trpc2", "Acta2"]:
+        pos = sub[tg].astype(float) > 0
+        u_stat, u_p = mannwhitneyu(n_genes[pos], n_genes[~pos], alternative="two-sided")
+        depth_rows.append({
+            "gene": tg, "n_pos": int(pos.sum()), "n_neg": int((~pos).sum()),
+            "median_genes_pos": round(float(n_genes[pos].median()), 1),
+            "median_genes_neg": round(float(n_genes[~pos].median()), 1),
+            "mean_genes_pos": round(float(n_genes[pos].mean()), 1),
+            "mean_genes_neg": round(float(n_genes[~pos].mean()), 1),
+            "mannwhitney_p": round(float(u_p), 5),
         })
-    out = pd.DataFrame(rows)
-    save_both(out, "mouse_gse239969_smartseq2_background_controls.csv")
+    depth_df = pd.DataFrame(depth_rows)
+    save_both(depth_df, "mouse_gse239969_depth_by_gene.csv")
+    print("Genes detected per cell (pos vs neg):")
+    print(depth_df.to_string(index=False))
 
-    dist = out[out["control_class"] == "distant_tissue"]
-    k_dist, n_dist = int(dist["n_gt0"].sum()), int(dist["n_cells"].sum())
-    _, p_dist = fisher_exact([[5, 135], [k_dist, n_dist - k_dist]])
-    print(f"\n=== 2. MOUSE SMART-SEQ2 CONTROLS (n={n}) ===")
-    print(f"distant_tissue (8 a priori genes) pct_gt0 range: {dist['pct_gt0'].min():.2f}% to {dist['pct_gt0'].max():.2f}% "
-          f"(pooled {k_dist}/{n_dist}, Fisher p vs Npy1r 5/140 = {p_dist:.5f})")
-
-    # Per-cell overlap test: do the 5 Npy1r+ mOSNs co-express Acta2, Myh11, Pecam1, or Hbb-bs?
-    npy1r_pos = sub["Npy1r"].astype(float) > 0
-    print("\n=== 3. PER-CELL OVERLAP TEST (5 Npy1r+ mOSNs vs vascular/erythroid markers) ===")
-    print("Individual FPKM values for the 5 Npy1r+ mOSNs:")
-    cols_show = ["Omp", "Gnal", "Npy1r", "Acta2", "Myh11", "Pecam1", "Hbb-bs"]
-    print(sub.loc[npy1r_pos, cols_show].round(2).to_string())
-
-    ov_rows = []
-    for mk in ["Acta2", "Myh11", "Pecam1", "Hbb-bs"]:
-        mk_pos = sub[mk].astype(float) > 0
-        a = int((npy1r_pos & mk_pos).sum())
-        b = int((npy1r_pos & ~mk_pos).sum())
-        c = int((~npy1r_pos & mk_pos).sum())
-        d = int((~npy1r_pos & ~mk_pos).sum())
-        or_val, p_val = fisher_exact([[a, b], [c, d]])
-        ov_rows.append({
-            "marker": mk,
-            "npy1r_pos_marker_pos": a,
-            "npy1r_pos_marker_neg": b,
-            "npy1r_neg_marker_pos": c,
-            "npy1r_neg_marker_neg": d,
-            "pct_marker_in_npy1r_pos": round(100.0 * a / (a + b), 2),
-            "pct_marker_in_npy1r_neg": round(100.0 * c / (c + d), 2),
-            "odds_ratio": round(float(or_val), 3) if np.isfinite(or_val) else np.inf,
-            "fisher_p": round(float(p_val), 5),
-        })
-    ov_df = pd.DataFrame(ov_rows)
-    save_both(ov_df, "mouse_gse239969_npy1r_vascular_overlap.csv")
-    print("\n2x2 Fisher overlap summary:")
-    print(ov_df.to_string(index=False))
+    # 2x2 overlap of Npy1r, Plcb2, Npy, Trpc2 against Acta2 (and Myh11, Pecam1, Hbb-bs)
+    ctrl_rows = []
+    for tg in ["Npy1r", "Plcb2", "Npy", "Trpc2"]:
+        tg_pos = sub[tg].astype(float) > 0
+        for mk in ["Acta2", "Myh11", "Pecam1", "Hbb-bs"]:
+            mk_pos = sub[mk].astype(float) > 0
+            a = int((tg_pos & mk_pos).sum())
+            b = int((tg_pos & ~mk_pos).sum())
+            c = int((~tg_pos & mk_pos).sum())
+            d = int((~tg_pos & ~mk_pos).sum())
+            or_val, p_val = fisher_exact([[a, b], [c, d]])
+            ctrl_rows.append({
+                "target": tg, "marker": mk,
+                "target_pos_marker_pos": a, "target_pos_marker_neg": b,
+                "target_neg_marker_pos": c, "target_neg_marker_neg": d,
+                "pct_marker_in_target_pos": round(100.0 * a / (a + b), 2),
+                "pct_marker_in_target_neg": round(100.0 * c / (c + d), 2),
+                "odds_ratio": round(float(or_val), 3) if np.isfinite(or_val) else np.inf,
+                "fisher_p": round(float(p_val), 5),
+            })
+    ctrl_df = pd.DataFrame(ctrl_rows)
+    save_both(ctrl_df, "mouse_gse239969_sparse_gene_overlap_controls.csv")
+    print("\nSparse-gene overlap with Acta2:")
+    print(ctrl_df[ctrl_df["marker"] == "Acta2"].to_string(index=False))
 
 
-# 3. Fix 10a_prep_daniocell.py syntax error, remove redundant 16/17, clean v1.0.0 files, recompile workbook
-def clean_repo_and_recompile():
-    print("\n=== 4. FIXING SCRIPTS & CLEANING REPO ===")
-    for base in (ROOT / "scripts", REPO / "scripts"):
-        p10a = base / "10a_prep_daniocell.py"
-        if p10a.exists():
-            lines = p10a.read_text().splitlines()
-            fixed = []
-            for i, ln in enumerate(lines):
-                fixed.append(ln)
-                # If an `else:` line is followed by EOF or a non-indented line, insert raise
-                if ln.strip() == "else:":
-                    nxt = lines[i + 1] if i + 1 < len(lines) else ""
-                    if not nxt.strip() or (len(nxt) - len(nxt.lstrip()) <= len(ln) - len(ln.lstrip())):
-                        indent = " " * (len(ln) - len(ln.lstrip()) + 4)
-                        fixed.append(f'{indent}raise FileNotFoundError("Daniocell metadata file not found in expected directory.")')
-            p10a.write_text("\n".join(fixed) + "\n")
-            print(f"Fixed {p10a}")
-
-    # Remove redundant 16/17 from repo (replaced by this consolidated script 15)
-    for old in ["16_fix_fpkm_and_sync.py", "17_align_ss2_background_to_140.py"]:
-        p = REPO / "scripts" / old
-        if p.exists():
-            p.unlink()
-            print(f"Removed redundant {p.name}")
-
-    # Copy this consolidated script into repo/scripts/15_gate2_gate3_background_audit.py
+# 3. Recompile workbook & set version 2.0.2 in .zenodo.json and CITATION.cff
+def recompile_and_bump():
     shutil.copy2(__file__, REPO / "scripts" / "15_gate2_gate3_background_audit.py")
-
-    # Verify every .py file in repo/scripts/ parses cleanly
     for pyf in sorted((REPO / "scripts").glob("*.py")):
         py_compile.compile(str(pyf), doraise=True)
-    print(f"Syntax check passed for all {len(list((REPO / 'scripts').glob('*.py')))} scripts in repo/scripts/.")
 
-    # Remove leftover v1.0.0 results & dotplots from repo
-    for rel in [
-        "results/phase2b_metatac",
-        "results/phase2c_limca_3d",
-        "results/Supplementary_Table_1_Zebrafish_Audit.xlsx",
-        "figures/phase1_10x_dotplot.png",
-        "figures/phase1_limca_dotplot.png",
-    ]:
-        target = REPO / rel
-        if target.is_dir():
-            shutil.rmtree(target)
-            print(f"Removed v1.0.0 folder: {rel}")
-        elif target.is_file():
-            target.unlink()
-            print(f"Removed v1.0.0 file: {rel}")
-
-    # Recompile Supplementary_Data_Tables.xlsx from the clean repo CSVs
     res_dir = REPO / "results"
     csvs = sorted(res_dir.rglob("*.csv"))
     out_xlsx = res_dir / "Supplementary_Data_Tables.xlsx"
@@ -265,11 +216,24 @@ def clean_repo_and_recompile():
         pd.DataFrame(index_rows).to_excel(writer, sheet_name="00_Table_Index", index=False)
         for name, df in dfs:
             df.to_excel(writer, sheet_name=name, index=False)
-    print(f"Recompiled {len(csvs)} clean scRNA-seq CSVs into {out_xlsx}")
+    print(f"\nRecompiled {len(csvs)} CSVs into {out_xlsx}")
+
+    # Set version 2.0.2 in .zenodo.json and CITATION.cff
+    z = REPO / ".zenodo.json"
+    zd = json.loads(z.read_text())
+    zd["version"] = "v2.0.2"
+    z.write_text(json.dumps(zd, indent=2) + "\n")
+
+    c = REPO / "CITATION.cff"
+    ct = c.read_text()
+    for old in ['version: 2.0.0', 'version: "2.0.0"', 'version: 2.0.1', 'version: "2.0.1"']:
+        ct = ct.replace(old, 'version: "2.0.2"')
+    c.write_text(ct)
+    print("Set version to 2.0.2 in .zenodo.json and CITATION.cff.")
 
 
 if __name__ == "__main__":
-    run_gse103692_controls()
-    run_mouse_ss2_controls_and_overlap()
-    clean_repo_and_recompile()
-    print("\nALL REPAIRS COMPLETE.")
+    run_zebrafish_audit()
+    run_mouse_overlap_controls()
+    recompile_and_bump()
+    print("\nALL v2.0.2 CONTROLS COMPLETE.")

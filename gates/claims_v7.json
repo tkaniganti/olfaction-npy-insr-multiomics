@@ -1,5 +1,5 @@
 {
- "_comment": "Complete Gate 1 claims file for manuscript v6 against clean 24-CSV workbook v2.0.1.",
+ "_comment": "Complete Gate 1 claims file for manuscript v7 against clean 27-CSV workbook v2.0.2.",
  "scope": {
   "stop_at": "\\bReferences (?=[A-Z][A-Za-z]+ [A-Z]{1,3},)"
  },
@@ -2668,8 +2668,9 @@
    "id": "c1_npy1r_k",
    "text": "3",
    "anchors": [
-    "6.38% (3/47) in larval",
+    "and 6.38% (3/47)",
     "detected in 3/47 single cells",
+    "the 3 npy1r-positive",
     "OMP+ OSNs (3/47)",
     "(6.38%, 3/47 by Fluidigm"
    ],
@@ -2911,11 +2912,11 @@
    "id": "ss2_mosn_npy1r_k",
    "text": "5",
    "anchors": [
-    "Npy1r in 5/140 mOSNs",
-    "mOSNs (5/140)",
-    "(3.57%, 5/140 by",
     "3.57% (5/140) in mouse",
-    "so Npy1r (5/140)"
+    "Npy1r in 5/140 mOSNs",
+    "so Npy1r (5/140)",
+    "mOSNs (5/140)",
+    "(3.57%, 5/140 by"
    ],
    "value": {
     "cell": [
@@ -2946,7 +2947,8 @@
     "mOSNs (n = 140)",
     "(0/140 for Afp",
     "1/140 each for Ins1",
-    "so Npy1r (5/140)"
+    "so Npy1r (5/140)",
+    "same 140 mOSNs"
    ],
    "value": {
     "cell": [
@@ -4199,8 +4201,8 @@
    "id": "abs_zf_bg_lo",
    "text": "0.00",
    "anchors": [
-    "background floor (0.00% to 17.02%)",
-    "ranged from 0.00% to 17.02%"
+    "background floor (0.00% to 8.51%)",
+    "ranged from 0.00% to 8.51%"
    ],
    "value": {
     "min": {
@@ -4216,10 +4218,10 @@
   },
   {
    "id": "abs_zf_bg_hi",
-   "text": "17.02",
+   "text": "8.51",
    "anchors": [
-    "background floor (0.00% to 17.02%)",
-    "ranged from 0.00% to 17.02%"
+    "background floor (0.00% to 8.51%)",
+    "ranged from 0.00% to 8.51%"
    ],
    "value": {
     "max": {
@@ -4687,8 +4689,8 @@
    "id": "ov_acta2_k",
    "text": "5",
    "anchors": [
-    "all 5/5 Npy1r-positive",
-    "cells (5/5 vs. 37/135"
+    "Acta2 (5/5 vs.",
+    "all 5/5 Npy1r-positive"
    ],
    "nth": 1,
    "value": {
@@ -4705,8 +4707,8 @@
    "id": "ov_acta2_n",
    "text": "5",
    "anchors": [
-    "all 5/5 Npy1r-positive",
-    "cells (5/5 vs. 37/135"
+    "Acta2 (5/5 vs.",
+    "all 5/5 Npy1r-positive"
    ],
    "nth": 2,
    "value": {
@@ -4724,7 +4726,6 @@
    "id": "ov_acta2_pct_pos",
    "text": "100.0",
    "anchors": [
-    "Acta2 (100.0% vs. 27.41%",
     "Acta2 (100.0% vs. 37/135"
    ],
    "value": {
@@ -4787,7 +4788,6 @@
    "id": "ov_acta2_pct_neg",
    "text": "27.41",
    "anchors": [
-    "vs. 27.41% in Npy1r-negative",
     "or 27.41% of Npy1r-negative"
    ],
    "value": {
@@ -4804,8 +4804,8 @@
    "id": "ov_acta2_p",
    "text": "0.0020",
    "anchors": [
-    "exact p = 0.0020",
-    "37/135, p = 0.0020"
+    "135, p = 0.0020)",
+    "exact p = 0.0020"
    ],
    "value": {
     "cell": [
@@ -4913,6 +4913,680 @@
       "marker": "Hbb-bs"
      },
      "fisher_p"
+    ]
+   }
+  },
+  {
+   "id": "zf_ov_acta2_k",
+   "text": "0",
+   "anchors": [
+    "acta2 (0/3 or 0.00%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_npy1r_local_overlap",
+     {
+      "marker": "acta2"
+     },
+     "target_pos_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "zf_ov_acta2_n",
+   "text": "3",
+   "anchors": [
+    "acta2 (0/3 or 0.00%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_fluidigm_sc",
+     {
+      "gene": "npy1r"
+     },
+     "n_expressing"
+    ]
+   }
+  },
+  {
+   "id": "zf_ov_acta2_pct_pos",
+   "text": "0.00",
+   "anchors": [
+    "acta2 (0/3 or 0.00%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_npy1r_local_overlap",
+     {
+      "marker": "acta2"
+     },
+     "pct_marker_in_target_pos"
+    ]
+   }
+  },
+  {
+   "id": "zf_ov_acta2_neg_k",
+   "text": "14",
+   "anchors": [
+    "vs. 14/44 or 31.82%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_npy1r_local_overlap",
+     {
+      "marker": "acta2"
+     },
+     "target_neg_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "zf_ov_acta2_neg_n",
+   "text": "44",
+   "anchors": [
+    "vs. 14/44 or 31.82%"
+   ],
+   "value": {
+    "add": [
+     {
+      "cell": [
+       "zebrafish_gse103692_npy1r_local_overlap",
+       {
+        "marker": "acta2"
+       },
+       "target_neg_marker_pos"
+      ]
+     },
+     {
+      "cell": [
+       "zebrafish_gse103692_npy1r_local_overlap",
+       {
+        "marker": "acta2"
+       },
+       "target_neg_marker_neg"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "zf_ov_acta2_pct_neg",
+   "text": "31.82",
+   "anchors": [
+    "vs. 14/44 or 31.82%"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_npy1r_local_overlap",
+     {
+      "marker": "acta2"
+     },
+     "pct_marker_in_target_neg"
+    ]
+   }
+  },
+  {
+   "id": "zf_ov_acta2_p",
+   "text": "0.54",
+   "anchors": [
+    "OSNs; Fisher's exact p = 0.54"
+   ],
+   "value": {
+    "cell": [
+     "zebrafish_gse103692_npy1r_local_overlap",
+     {
+      "marker": "acta2"
+     },
+     "fisher_p"
+    ]
+   }
+  },
+  {
+   "id": "zf_depth_pos",
+   "text": "6,101",
+   "anchors": [
+    "median 6,101 vs."
+   ],
+   "literal": "median detected genes in npy1r+ GSE103692 OSNs (15_gate2_gate3_background_audit.py)"
+  },
+  {
+   "id": "zf_depth_neg",
+   "text": "6,616",
+   "anchors": [
+    "vs. 6,616 genes"
+   ],
+   "literal": "median detected genes in npy1r- GSE103692 OSNs (15_gate2_gate3_background_audit.py)"
+  },
+  {
+   "id": "zf_depth_p",
+   "text": "0.37",
+   "anchors": [
+    "Mann-Whitney p = 0.37"
+   ],
+   "literal": "Mann-Whitney U p-value for detected genes in GSE103692 (15_gate2_gate3_background_audit.py)"
+  },
+  {
+   "id": "ov_plcb2_k",
+   "text": "3",
+   "anchors": [
+    "Plcb2 (3/6 or 50.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Plcb2",
+      "marker": "Acta2"
+     },
+     "target_pos_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_plcb2_n",
+   "text": "6",
+   "anchors": [
+    "Plcb2 (3/6 or 50.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Plcb2"
+     },
+     "n_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_plcb2_pct_pos",
+   "text": "50.00",
+   "anchors": [
+    "Plcb2 (3/6 or 50.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Plcb2",
+      "marker": "Acta2"
+     },
+     "pct_marker_in_target_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_plcb2_neg_k",
+   "text": "39",
+   "anchors": [
+    "vs. 39/134 or 29.10%",
+    "vs. 39/133 or 29.32%",
+    "vs. 39/130 or 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Plcb2",
+      "marker": "Acta2"
+     },
+     "target_neg_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_plcb2_neg_n",
+   "text": "134",
+   "anchors": [
+    "vs. 39/134 or 29.10%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Plcb2"
+     },
+     "n_neg"
+    ]
+   }
+  },
+  {
+   "id": "ov_plcb2_pct_neg",
+   "text": "29.10",
+   "anchors": [
+    "vs. 39/134 or 29.10%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Plcb2",
+      "marker": "Acta2"
+     },
+     "pct_marker_in_target_neg"
+    ]
+   }
+  },
+  {
+   "id": "ov_plcb2_p",
+   "text": "0.36",
+   "anchors": [
+    "29.10%; p = 0.36"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Plcb2",
+      "marker": "Acta2"
+     },
+     "fisher_p"
+    ]
+   }
+  },
+  {
+   "id": "ov_npy_k",
+   "text": "3",
+   "anchors": [
+    "Npy (3/7 or 42.86%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Npy",
+      "marker": "Acta2"
+     },
+     "target_pos_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_npy_n",
+   "text": "7",
+   "anchors": [
+    "Npy (3/7 or 42.86%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Npy"
+     },
+     "n_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_npy_pct_pos",
+   "text": "42.86",
+   "anchors": [
+    "Npy (3/7 or 42.86%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Npy",
+      "marker": "Acta2"
+     },
+     "pct_marker_in_target_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_npy_neg_n",
+   "text": "133",
+   "anchors": [
+    "vs. 39/133 or 29.32%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Npy"
+     },
+     "n_neg"
+    ]
+   }
+  },
+  {
+   "id": "ov_npy_pct_neg",
+   "text": "29.32",
+   "anchors": [
+    "vs. 39/133 or 29.32%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Npy",
+      "marker": "Acta2"
+     },
+     "pct_marker_in_target_neg"
+    ]
+   }
+  },
+  {
+   "id": "ov_npy_p",
+   "text": "0.43",
+   "anchors": [
+    "29.32%; p = 0.43"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Npy",
+      "marker": "Acta2"
+     },
+     "fisher_p"
+    ]
+   }
+  },
+  {
+   "id": "ov_trpc2_k",
+   "text": "3",
+   "anchors": [
+    "Trpc2 (3/10 or 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Trpc2",
+      "marker": "Acta2"
+     },
+     "target_pos_marker_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_trpc2_n",
+   "text": "10",
+   "anchors": [
+    "Trpc2 (3/10 or 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Trpc2"
+     },
+     "n_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_trpc2_pct_pos",
+   "text": "30.00",
+   "anchors": [
+    "Trpc2 (3/10 or 30.00%"
+   ],
+   "nth": 1,
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Trpc2",
+      "marker": "Acta2"
+     },
+     "pct_marker_in_target_pos"
+    ]
+   }
+  },
+  {
+   "id": "ov_trpc2_neg_n",
+   "text": "130",
+   "anchors": [
+    "vs. 39/130 or 30.00%"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Trpc2"
+     },
+     "n_neg"
+    ]
+   }
+  },
+  {
+   "id": "ov_trpc2_pct_neg",
+   "text": "30.00",
+   "anchors": [
+    "vs. 39/130 or 30.00%"
+   ],
+   "nth": 2,
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Trpc2",
+      "marker": "Acta2"
+     },
+     "pct_marker_in_target_neg"
+    ]
+   }
+  },
+  {
+   "id": "ov_trpc2_p",
+   "text": "1.00",
+   "anchors": [
+    "30.00%; p = 1.00"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_sparse_gene_overlap_controls",
+     {
+      "target": "Trpc2",
+      "marker": "Acta2"
+     },
+     "fisher_p"
+    ]
+   }
+  },
+  {
+   "id": "depth_npy1r_pos",
+   "text": "7,796",
+   "anchors": [
+    "median 7,796 vs."
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Npy1r"
+     },
+     "median_genes_pos"
+    ]
+   }
+  },
+  {
+   "id": "depth_npy1r_neg",
+   "text": "4,792",
+   "anchors": [
+    "vs. 4,792 genes",
+    "vs. 4,792; p = 0.66"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Npy1r"
+     },
+     "median_genes_neg"
+    ]
+   }
+  },
+  {
+   "id": "depth_npy1r_p",
+   "text": "0.0056",
+   "anchors": [
+    "library depth (p = 0.0056)",
+    "Mann-Whitney p = 0.0056",
+    "cells (p = 0.0056)"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Npy1r"
+     },
+     "mannwhitney_p"
+    ]
+   }
+  },
+  {
+   "id": "depth_plcb2_pos",
+   "text": "8,177.5",
+   "anchors": [
+    "median 8,177.5 vs."
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Plcb2"
+     },
+     "median_genes_pos"
+    ]
+   }
+  },
+  {
+   "id": "depth_plcb2_neg",
+   "text": "4,801.5",
+   "anchors": [
+    "vs. 4,801.5; p = 0.0092",
+    "vs. 4,801.5; p = 0.31"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Plcb2"
+     },
+     "median_genes_neg"
+    ]
+   }
+  },
+  {
+   "id": "depth_plcb2_p",
+   "text": "0.0092",
+   "anchors": [
+    "4,801.5; p = 0.0092"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Plcb2"
+     },
+     "mannwhitney_p"
+    ]
+   }
+  },
+  {
+   "id": "depth_acta2_pos",
+   "text": "6,648",
+   "anchors": [
+    "median 6,648 vs."
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Acta2"
+     },
+     "median_genes_pos"
+    ]
+   }
+  },
+  {
+   "id": "depth_acta2_neg",
+   "text": "4,486.5",
+   "anchors": [
+    "vs. 4,486.5; p < 0.0001"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Acta2"
+     },
+     "median_genes_neg"
+    ]
+   }
+  },
+  {
+   "id": "depth_acta2_p",
+   "text": "0.0001",
+   "anchors": [
+    "4,486.5; p < 0.0001"
+   ],
+   "literal": "Mann-Whitney p = 2.4e-7 (< 0.0001) reported as 0.00000 in mouse_gse239969_depth_by_gene"
+  },
+  {
+   "id": "depth_npy_pos",
+   "text": "5,528",
+   "anchors": [
+    "median 5,528 vs."
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Npy"
+     },
+     "median_genes_pos"
+    ]
+   }
+  },
+  {
+   "id": "depth_npy_p",
+   "text": "0.66",
+   "anchors": [
+    "4,792; p = 0.66"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Npy"
+     },
+     "mannwhitney_p"
+    ]
+   }
+  },
+  {
+   "id": "depth_trpc2_pos",
+   "text": "5,220",
+   "anchors": [
+    "median 5,220 vs."
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Trpc2"
+     },
+     "median_genes_pos"
+    ]
+   }
+  },
+  {
+   "id": "depth_trpc2_p",
+   "text": "0.31",
+   "anchors": [
+    "4,801.5; p = 0.31"
+   ],
+   "value": {
+    "cell": [
+     "mouse_gse239969_depth_by_gene",
+     {
+      "gene": "Trpc2"
+     },
+     "mannwhitney_p"
     ]
    }
   }

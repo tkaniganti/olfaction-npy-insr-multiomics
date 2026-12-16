@@ -16,7 +16,6 @@ reference,"Sur A, Wang Y, Capar P, Margolin G, Prochaska MK, Farrell JA. 2023. S
 reference,"Ubink R, Halasz N, Zhang X, Dagerlind A, Hokfelt T. 1994. Neuropeptide [10.1016/0306-4522(94)90499-5]",PASS,
 reference,"Wu H, Zhang J, Jian F, Chen JP, Zheng Y, Tan L, et al. 2024. Simultane [10.1038/s41592-024-02239-0]",PASS,
 other DOI,10.5281/zenodo.25068726,PASS,"registered at datacite: Code and Source Data: Evolutionary Partitioning, Postnatal Rewiring, and 3D Epigenetic Sil"
-other DOI,10.5281/zenodo.25253447,PASS,"registered at datacite: Code and Source Data: Cross-Platform Single-Cell Survey of Npy, Npy1r, and Insr Detection "
 GEO,GSE103692,PASS,Fluidigm C1 named in GEO (overall_design: ...ssing olfactory sensory neurons was performed by capture on Fluidigm-C1 followed by sequencing on Illumina HiSeq2500...)
 GEO,GSE103692,PASS,GEO links PMID 29385124 with DOI 10.1371/journal.pgen.1007164
 GEO,GSE151346,PASS,Drop-seq named in GEO (overall_design: ...Eight 15 min Drop-seq runs from dissociated whole olfactory mucosa from five adul...)

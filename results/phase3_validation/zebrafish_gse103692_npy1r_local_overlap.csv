@@ -1,0 +1,5 @@
+target,marker,target_pos_marker_pos,target_pos_marker_neg,target_neg_marker_pos,target_neg_marker_neg,pct_marker_in_target_pos,pct_marker_in_target_neg,odds_ratio,fisher_p
+npy1r,acta2,0,3,14,30,0.0,31.82,0.0,0.54413
+npy1r,col1a1a,1,2,14,30,33.33,31.82,1.071,1.0
+npy1r,krt4,2,1,18,26,66.67,40.91,2.889,0.56707
+npy1r,rho,1,2,7,37,33.33,15.91,2.643,0.43639
